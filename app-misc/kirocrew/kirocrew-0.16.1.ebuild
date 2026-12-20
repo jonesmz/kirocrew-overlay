@@ -1381,6 +1381,13 @@ RDEPEND="
 "
 DEPEND="${RDEPEND}"
 
+# kiro_crew/_vendor/llama_cpp_libs/ ships prebuilt llama.cpp/ggml/libgomp
+# binaries for linux x86_64 and aarch64 (plus macOS/Windows), taken from
+# llama-cpp-python's wheels. They are already stripped and relocation-patched
+# upstream, and the aarch64 ones cannot be inspected or stripped by an x86_64
+# toolchain, so skip the pre-stripped and soname QA checks for the whole tree.
+QA_PREBUILT="usr/lib*/python*/site-packages/kiro_crew/_vendor/llama_cpp_libs/*"
+
 distutils_enable_tests pytest
 
 # npm.eclass and distutils-r1 both EXPORT_FUNCTIONS for src_unpack/src_compile.
