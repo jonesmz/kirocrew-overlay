@@ -214,7 +214,7 @@ NPM_DEPS="
 	https://registry.npmjs.org/@oxc-parser/binding-win32-x64-msvc/-/binding-win32-x64-msvc-0.148.0.tgz oxc-parser+binding-win32-x64-msvc+binding-win32-x64-msvc-0.148.0.tgz
 	https://registry.npmjs.org/@oxc-project/types/-/types-0.127.0.tgz oxc-project+types+types-0.127.0.tgz
 	https://registry.npmjs.org/@oxc-project/types/-/types-0.148.0.tgz oxc-project+types+types-0.148.0.tgz
-	https://registry.npmjs.org/@oxc-project/types/-/types-0.163.0.tgz oxc-project+types+types-0.163.0.tgz
+	https://registry.npmjs.org/@oxc-project/types/-/types-0.154.0.tgz oxc-project+types+types-0.154.0.tgz
 	https://registry.npmjs.org/@oxc-resolver/binding-android-arm-eabi/-/binding-android-arm-eabi-11.21.2.tgz oxc-resolver+binding-android-arm-eabi+binding-android-arm-eabi-11.21.2.tgz
 	https://registry.npmjs.org/@oxc-resolver/binding-android-arm64/-/binding-android-arm64-11.21.2.tgz oxc-resolver+binding-android-arm64+binding-android-arm64-11.21.2.tgz
 	https://registry.npmjs.org/@oxc-resolver/binding-darwin-arm64/-/binding-darwin-arm64-11.21.2.tgz oxc-resolver+binding-darwin-arm64+binding-darwin-arm64-11.21.2.tgz
@@ -350,22 +350,21 @@ NPM_DEPS="
 	https://registry.npmjs.org/@radix-ui/rect/-/rect-1.1.2.tgz radix-ui+rect+rect-1.1.2.tgz
 	https://registry.npmjs.org/@radix-ui/rect/-/rect-1.1.3.tgz radix-ui+rect+rect-1.1.3.tgz
 	https://registry.npmjs.org/@reduxjs/toolkit/-/toolkit-2.12.0.tgz reduxjs+toolkit+toolkit-2.12.0.tgz
-	https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.5.1.tgz rolldown+binding-android-arm-eabi+binding-android-arm-eabi-1.5.1.tgz
-	https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.5.1.tgz rolldown+binding-android-arm64+binding-android-arm64-1.5.1.tgz
-	https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.5.1.tgz rolldown+binding-darwin-arm64+binding-darwin-arm64-1.5.1.tgz
-	https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.5.1.tgz rolldown+binding-darwin-x64+binding-darwin-x64-1.5.1.tgz
-	https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.5.1.tgz rolldown+binding-freebsd-x64+binding-freebsd-x64-1.5.1.tgz
-	https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.5.1.tgz rolldown+binding-linux-arm-gnueabihf+binding-linux-arm-gnueabihf-1.5.1.tgz
-	https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.5.1.tgz rolldown+binding-linux-arm64-gnu+binding-linux-arm64-gnu-1.5.1.tgz
-	https://registry.npmjs.org/@rolldown/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.5.1.tgz rolldown+binding-linux-arm64-musl+binding-linux-arm64-musl-1.5.1.tgz
-	https://registry.npmjs.org/@rolldown/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-1.5.1.tgz rolldown+binding-linux-ppc64-gnu+binding-linux-ppc64-gnu-1.5.1.tgz
-	https://registry.npmjs.org/@rolldown/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-1.5.1.tgz rolldown+binding-linux-s390x-gnu+binding-linux-s390x-gnu-1.5.1.tgz
-	https://registry.npmjs.org/@rolldown/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.5.1.tgz rolldown+binding-linux-x64-gnu+binding-linux-x64-gnu-1.5.1.tgz
-	https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.5.1.tgz rolldown+binding-linux-x64-musl+binding-linux-x64-musl-1.5.1.tgz
-	https://registry.npmjs.org/@rolldown/binding-openharmony-arm64/-/binding-openharmony-arm64-1.5.1.tgz rolldown+binding-openharmony-arm64+binding-openharmony-arm64-1.5.1.tgz
-	https://registry.npmjs.org/@rolldown/binding-wasm32-wasi/-/binding-wasm32-wasi-1.5.1.tgz rolldown+binding-wasm32-wasi+binding-wasm32-wasi-1.5.1.tgz
-	https://registry.npmjs.org/@rolldown/binding-win32-arm64-msvc/-/binding-win32-arm64-msvc-1.5.1.tgz rolldown+binding-win32-arm64-msvc+binding-win32-arm64-msvc-1.5.1.tgz
-	https://registry.npmjs.org/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.5.1.tgz rolldown+binding-win32-x64-msvc+binding-win32-x64-msvc-1.5.1.tgz
+	https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.2.14.tgz rolldown+binding-android-arm-eabi+binding-android-arm-eabi-1.2.14.tgz
+	https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.2.14.tgz rolldown+binding-android-arm64+binding-android-arm64-1.2.14.tgz
+	https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.2.14.tgz rolldown+binding-darwin-arm64+binding-darwin-arm64-1.2.14.tgz
+	https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.2.14.tgz rolldown+binding-darwin-x64+binding-darwin-x64-1.2.14.tgz
+	https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.2.14.tgz rolldown+binding-freebsd-x64+binding-freebsd-x64-1.2.14.tgz
+	https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.2.14.tgz rolldown+binding-linux-arm-gnueabihf+binding-linux-arm-gnueabihf-1.2.14.tgz
+	https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.2.14.tgz rolldown+binding-linux-arm64-gnu+binding-linux-arm64-gnu-1.2.14.tgz
+	https://registry.npmjs.org/@rolldown/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.2.14.tgz rolldown+binding-linux-arm64-musl+binding-linux-arm64-musl-1.2.14.tgz
+	https://registry.npmjs.org/@rolldown/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-1.2.14.tgz rolldown+binding-linux-ppc64-gnu+binding-linux-ppc64-gnu-1.2.14.tgz
+	https://registry.npmjs.org/@rolldown/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-1.2.14.tgz rolldown+binding-linux-s390x-gnu+binding-linux-s390x-gnu-1.2.14.tgz
+	https://registry.npmjs.org/@rolldown/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.2.14.tgz rolldown+binding-linux-x64-gnu+binding-linux-x64-gnu-1.2.14.tgz
+	https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.2.14.tgz rolldown+binding-linux-x64-musl+binding-linux-x64-musl-1.2.14.tgz
+	https://registry.npmjs.org/@rolldown/binding-openharmony-arm64/-/binding-openharmony-arm64-1.2.14.tgz rolldown+binding-openharmony-arm64+binding-openharmony-arm64-1.2.14.tgz
+	https://registry.npmjs.org/@rolldown/binding-win32-arm64-msvc/-/binding-win32-arm64-msvc-1.2.14.tgz rolldown+binding-win32-arm64-msvc+binding-win32-arm64-msvc-1.2.14.tgz
+	https://registry.npmjs.org/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.2.14.tgz rolldown+binding-win32-x64-msvc+binding-win32-x64-msvc-1.2.14.tgz
 	https://registry.npmjs.org/@rolldown/plugin-babel/-/plugin-babel-0.2.4.tgz rolldown+plugin-babel+plugin-babel-0.2.4.tgz
 	https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.0.1.tgz rolldown+pluginutils+pluginutils-1.0.1.tgz
 	https://registry.npmjs.org/@rollup/pluginutils/-/pluginutils-5.4.0.tgz rollup+pluginutils+pluginutils-5.4.0.tgz
@@ -379,8 +378,6 @@ NPM_DEPS="
 	https://registry.npmjs.org/@shikijs/transformers/-/transformers-4.4.2.tgz shikijs+transformers+transformers-4.4.2.tgz
 	https://registry.npmjs.org/@shikijs/types/-/types-4.4.2.tgz shikijs+types+types-4.4.2.tgz
 	https://registry.npmjs.org/@shikijs/vscode-textmate/-/vscode-textmate-10.0.2.tgz shikijs+vscode-textmate+vscode-textmate-10.0.2.tgz
-	https://registry.npmjs.org/@silurus/ooxml-legacy-office/-/ooxml-legacy-office-0.91.1.tgz silurus+ooxml-legacy-office+ooxml-legacy-office-0.91.1.tgz
-	https://registry.npmjs.org/@silurus/ooxml/-/ooxml-0.91.1.tgz silurus+ooxml+ooxml-0.91.1.tgz
 	https://registry.npmjs.org/@standard-schema/spec/-/spec-1.1.0.tgz standard-schema+spec+spec-1.1.0.tgz
 	https://registry.npmjs.org/@standard-schema/utils/-/utils-0.3.0.tgz standard-schema+utils+utils-0.3.0.tgz
 	https://registry.npmjs.org/@storybook/addon-a11y/-/addon-a11y-10.5.10.tgz storybook+addon-a11y+addon-a11y-10.5.10.tgz
@@ -674,7 +671,6 @@ NPM_DEPS="
 	https://registry.npmjs.org/enhanced-resolve/-/enhanced-resolve-5.25.0.tgz enhanced-resolve+enhanced-resolve-5.25.0.tgz
 	https://registry.npmjs.org/entities/-/entities-6.0.1.tgz entities+entities-6.0.1.tgz
 	https://registry.npmjs.org/entities/-/entities-7.0.1.tgz entities+entities-7.0.1.tgz
-	https://registry.npmjs.org/entities/-/entities-9.0.0.tgz entities+entities-9.0.0.tgz
 	https://registry.npmjs.org/es-abstract/-/es-abstract-1.24.2.tgz es-abstract+es-abstract-1.24.2.tgz
 	https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz es-define-property+es-define-property-1.0.1.tgz
 	https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz es-errors+es-errors-1.3.0.tgz
@@ -683,7 +679,7 @@ NPM_DEPS="
 	https://registry.npmjs.org/es-set-tostringtag/-/es-set-tostringtag-2.1.0.tgz es-set-tostringtag+es-set-tostringtag-2.1.0.tgz
 	https://registry.npmjs.org/es-shim-unscopables/-/es-shim-unscopables-1.1.0.tgz es-shim-unscopables+es-shim-unscopables-1.1.0.tgz
 	https://registry.npmjs.org/es-to-primitive/-/es-to-primitive-1.3.0.tgz es-to-primitive+es-to-primitive-1.3.0.tgz
-	https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.54.0.tgz es-toolkit+es-toolkit-1.54.0.tgz
+	https://registry.npmjs.org/es-toolkit/-/es-toolkit-1.50.0.tgz es-toolkit+es-toolkit-1.50.0.tgz
 	https://registry.npmjs.org/es6-promise-pool/-/es6-promise-pool-2.5.0.tgz es6-promise-pool+es6-promise-pool-2.5.0.tgz
 	https://registry.npmjs.org/esbuild/-/esbuild-0.25.12.tgz esbuild+esbuild-0.25.12.tgz
 	https://registry.npmjs.org/escalade/-/escalade-3.2.0.tgz escalade+escalade-3.2.0.tgz
@@ -774,11 +770,11 @@ NPM_DEPS="
 	https://registry.npmjs.org/hasown/-/hasown-2.0.2.tgz hasown+hasown-2.0.2.tgz
 	https://registry.npmjs.org/hast-util-from-dom/-/hast-util-from-dom-5.0.1.tgz hast-util-from-dom+hast-util-from-dom-5.0.1.tgz
 	https://registry.npmjs.org/hast-util-from-html-isomorphic/-/hast-util-from-html-isomorphic-2.0.0.tgz hast-util-from-html-isomorphic+hast-util-from-html-isomorphic-2.0.0.tgz
-	https://registry.npmjs.org/hast-util-from-html/-/hast-util-from-html-2.1.0.tgz hast-util-from-html+hast-util-from-html-2.1.0.tgz
+	https://registry.npmjs.org/hast-util-from-html/-/hast-util-from-html-2.0.3.tgz hast-util-from-html+hast-util-from-html-2.0.3.tgz
 	https://registry.npmjs.org/hast-util-from-parse5/-/hast-util-from-parse5-8.0.3.tgz hast-util-from-parse5+hast-util-from-parse5-8.0.3.tgz
 	https://registry.npmjs.org/hast-util-is-element/-/hast-util-is-element-3.0.0.tgz hast-util-is-element+hast-util-is-element-3.0.0.tgz
 	https://registry.npmjs.org/hast-util-parse-selector/-/hast-util-parse-selector-4.0.0.tgz hast-util-parse-selector+hast-util-parse-selector-4.0.0.tgz
-	https://registry.npmjs.org/hast-util-raw/-/hast-util-raw-9.2.2.tgz hast-util-raw+hast-util-raw-9.2.2.tgz
+	https://registry.npmjs.org/hast-util-raw/-/hast-util-raw-9.1.0.tgz hast-util-raw+hast-util-raw-9.1.0.tgz
 	https://registry.npmjs.org/hast-util-to-html/-/hast-util-to-html-9.0.5.tgz hast-util-to-html+hast-util-to-html-9.0.5.tgz
 	https://registry.npmjs.org/hast-util-to-jsx-runtime/-/hast-util-to-jsx-runtime-2.3.6.tgz hast-util-to-jsx-runtime+hast-util-to-jsx-runtime-2.3.6.tgz
 	https://registry.npmjs.org/hast-util-to-parse5/-/hast-util-to-parse5-8.0.1.tgz hast-util-to-parse5+hast-util-to-parse5-8.0.1.tgz
@@ -1005,7 +1001,6 @@ NPM_DEPS="
 	https://registry.npmjs.org/nanoid/-/nanoid-3.3.18.tgz nanoid+nanoid-3.3.18.tgz
 	https://registry.npmjs.org/nanoid/-/nanoid-3.3.20.tgz nanoid+nanoid-3.3.20.tgz
 	https://registry.npmjs.org/nanoid/-/nanoid-5.1.16.tgz nanoid+nanoid-5.1.16.tgz
-	https://registry.npmjs.org/napi-windows-process-start-time/-/napi-windows-process-start-time-0.1.0.tgz napi-windows-process-start-time+napi-windows-process-start-time-0.1.0.tgz
 	https://registry.npmjs.org/natural-compare/-/natural-compare-1.4.0.tgz natural-compare+natural-compare-1.4.0.tgz
 	https://registry.npmjs.org/node-addon-api/-/node-addon-api-7.1.1.tgz node-addon-api+node-addon-api-7.1.1.tgz
 	https://registry.npmjs.org/node-releases/-/node-releases-2.0.36.tgz node-releases+node-releases-2.0.36.tgz
@@ -1039,7 +1034,6 @@ NPM_DEPS="
 	https://registry.npmjs.org/parent-module/-/parent-module-1.0.1.tgz parent-module+parent-module-1.0.1.tgz
 	https://registry.npmjs.org/parse-entities/-/parse-entities-4.0.2.tgz parse-entities+parse-entities-4.0.2.tgz
 	https://registry.npmjs.org/parse5/-/parse5-7.3.0.tgz parse5+parse5-7.3.0.tgz
-	https://registry.npmjs.org/parse5/-/parse5-8.1.1.tgz parse5+parse5-8.1.1.tgz
 	https://registry.npmjs.org/path-data-parser/-/path-data-parser-0.1.0.tgz path-data-parser+path-data-parser-0.1.0.tgz
 	https://registry.npmjs.org/path-exists/-/path-exists-4.0.0.tgz path-exists+path-exists-4.0.0.tgz
 	https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz path-key+path-key-3.1.1.tgz
@@ -1063,7 +1057,7 @@ NPM_DEPS="
 	https://registry.npmjs.org/points-on-curve/-/points-on-curve-1.0.1.tgz points-on-curve+points-on-curve-1.0.1.tgz
 	https://registry.npmjs.org/points-on-path/-/points-on-path-0.2.1.tgz points-on-path+points-on-path-0.2.1.tgz
 	https://registry.npmjs.org/possible-typed-array-names/-/possible-typed-array-names-1.1.0.tgz possible-typed-array-names+possible-typed-array-names-1.1.0.tgz
-	https://registry.npmjs.org/postcss/-/postcss-8.5.35.tgz postcss+postcss-8.5.35.tgz
+	https://registry.npmjs.org/postcss/-/postcss-8.5.31.tgz postcss+postcss-8.5.31.tgz
 	https://registry.npmjs.org/preact-render-to-string/-/preact-render-to-string-6.6.5.tgz preact-render-to-string+preact-render-to-string-6.6.5.tgz
 	https://registry.npmjs.org/preact/-/preact-11.0.0-beta.0.tgz preact+preact-11.0.0-beta.0.tgz
 	https://registry.npmjs.org/prelude-ls/-/prelude-ls-1.2.1.tgz prelude-ls+prelude-ls-1.2.1.tgz
@@ -1134,7 +1128,7 @@ NPM_DEPS="
 	https://registry.npmjs.org/rettime/-/rettime-0.11.7.tgz rettime+rettime-0.11.7.tgz
 	https://registry.npmjs.org/reusify/-/reusify-1.1.0.tgz reusify+reusify-1.1.0.tgz
 	https://registry.npmjs.org/robust-predicates/-/robust-predicates-3.0.3.tgz robust-predicates+robust-predicates-3.0.3.tgz
-	https://registry.npmjs.org/rolldown/-/rolldown-1.5.1.tgz rolldown+rolldown-1.5.1.tgz
+	https://registry.npmjs.org/rolldown/-/rolldown-1.2.14.tgz rolldown+rolldown-1.2.14.tgz
 	https://registry.npmjs.org/roughjs/-/roughjs-4.6.4.tgz roughjs+roughjs-4.6.4.tgz
 	https://registry.npmjs.org/roughjs/-/roughjs-4.6.6.tgz roughjs+roughjs-4.6.6.tgz
 	https://registry.npmjs.org/rrweb-cssom/-/rrweb-cssom-0.8.0.tgz rrweb-cssom+rrweb-cssom-0.8.0.tgz
@@ -1167,7 +1161,7 @@ NPM_DEPS="
 	https://registry.npmjs.org/signal-exit/-/signal-exit-3.0.7.tgz signal-exit+signal-exit-3.0.7.tgz
 	https://registry.npmjs.org/signal-exit/-/signal-exit-4.1.0.tgz signal-exit+signal-exit-4.1.0.tgz
 	https://registry.npmjs.org/sliced/-/sliced-1.0.1.tgz sliced+sliced-1.0.1.tgz
-	https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz source-map-js+source-map-js-1.3.0.tgz
+	https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.2.tgz source-map-js+source-map-js-1.2.2.tgz
 	https://registry.npmjs.org/source-map/-/source-map-0.6.1.tgz source-map+source-map-0.6.1.tgz
 	https://registry.npmjs.org/space-separated-tokens/-/space-separated-tokens-2.0.2.tgz space-separated-tokens+space-separated-tokens-2.0.2.tgz
 	https://registry.npmjs.org/spark-md5/-/spark-md5-3.0.2.tgz spark-md5+spark-md5-3.0.2.tgz
@@ -1254,7 +1248,7 @@ NPM_DEPS="
 	https://registry.npmjs.org/vis-data/-/vis-data-8.0.4.tgz vis-data+vis-data-8.0.4.tgz
 	https://registry.npmjs.org/vis-network/-/vis-network-10.1.0.tgz vis-network+vis-network-10.1.0.tgz
 	https://registry.npmjs.org/vis-util/-/vis-util-6.0.0.tgz vis-util+vis-util-6.0.0.tgz
-	https://registry.npmjs.org/vite/-/vite-8.4.4.tgz vite+vite-8.4.4.tgz
+	https://registry.npmjs.org/vite/-/vite-8.3.4.tgz vite+vite-8.3.4.tgz
 	https://registry.npmjs.org/vitest/-/vitest-4.1.12.tgz vitest+vitest-4.1.12.tgz
 	https://registry.npmjs.org/void-elements/-/void-elements-3.1.0.tgz void-elements+void-elements-3.1.0.tgz
 	https://registry.npmjs.org/vscode-jsonrpc/-/vscode-jsonrpc-8.2.0.tgz vscode-jsonrpc+vscode-jsonrpc-8.2.0.tgz
@@ -1277,7 +1271,7 @@ NPM_DEPS="
 	https://registry.npmjs.org/word-wrap/-/word-wrap-1.2.5.tgz word-wrap+word-wrap-1.2.5.tgz
 	https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz wrap-ansi+wrap-ansi-7.0.0.tgz
 	https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz wrappy+wrappy-1.0.2.tgz
-	https://registry.npmjs.org/ws/-/ws-8.23.1.tgz ws+ws-8.23.1.tgz
+	https://registry.npmjs.org/ws/-/ws-8.21.2.tgz ws+ws-8.21.2.tgz
 	https://registry.npmjs.org/wsl-utils/-/wsl-utils-0.1.0.tgz wsl-utils+wsl-utils-0.1.0.tgz
 	https://registry.npmjs.org/xml-name-validator/-/xml-name-validator-5.0.0.tgz xml-name-validator+xml-name-validator-5.0.0.tgz
 	https://registry.npmjs.org/xmlchars/-/xmlchars-2.2.0.tgz xmlchars+xmlchars-2.2.0.tgz
@@ -1300,17 +1294,16 @@ DESCRIPTION="Self-hosted persistent personal AI agent (CLI, dashboard, chat chan
 HOMEPAGE="https://github.com/kirodotdev/KiroCrew"
 
 # KiroCrew is NOT published on PyPI; the pip name is "kirocrew" but the only
-# source of truth is the GitHub repo. Upstream tags release candidates as
-# vX.Y.Z-rc.N, which is ${PV} with _rcN spelled -rc.N; the GitHub archive
-# unpacks to KiroCrew-<that spelling>, hence S below.
+# source of truth is the GitHub repo. Upstream tags clean releases as vX.Y.Z
+# (ignoring the parallel v*-insider / v*-rc preview tags). The GitHub archive
+# unpacks to KiroCrew-${PV}, hence S below.
 MY_PN="KiroCrew"
-MY_PV="${PV/_rc/-rc.}"
 SRC_URI="
-	https://github.com/kirodotdev/${MY_PN}/archive/refs/tags/v${MY_PV}.tar.gz
+	https://github.com/kirodotdev/${MY_PN}/archive/refs/tags/v${PV}.tar.gz
 		-> ${P}.gh.tar.gz
 	${NPM_SRC_URI}
 "
-S="${WORKDIR}/${MY_PN}-${MY_PV}"
+S="${WORKDIR}/${MY_PN}-${PV}"
 
 # Covers only the upstream source tarball: KiroCrew itself (Apache-2.0), the
 # vendored src/kiro_crew/_vendor/llama_cpp and living-ui notes (MIT), and the
@@ -1318,8 +1311,7 @@ S="${WORKDIR}/${MY_PN}-${MY_PV}"
 # kiro-cli-bin) are not listed.
 LICENSE="Apache-2.0 MIT OFL-1.1"
 SLOT="0"
-# A release candidate.
-KEYWORDS="~amd64 ~arm64"
+KEYWORDS="amd64 arm64"
 
 # Optional messaging channels / integrations mirror upstream's
 # [options.extras_require]. Core install stays lean; each flag pulls the
@@ -1385,14 +1377,13 @@ RDEPEND="
 		bedrock? ( >=dev-python/boto3-1.34[${PYTHON_USEDEP}] )
 		teams? ( dev-python/pyjwt[${PYTHON_USEDEP}] )
 		feishu? ( dev-python/lark-oapi[${PYTHON_USEDEP}] )
-		channels? ( ~dev-python/mcp-2.3.0[${PYTHON_USEDEP}] )
 		voice? (
 			>=dev-python/boto3-1.34[${PYTHON_USEDEP}]
 			dev-python/amazon-transcribe[${PYTHON_USEDEP}]
 			dev-python/pywhispercpp[${PYTHON_USEDEP}]
 		)
 	')
-	whatsapp? ( ~dev-python/neonize-0.12.4 )
+	whatsapp? ( dev-python/neonize )
 	perf? ( dev-util/py-spy )
 	>=sys-libs/timezone-data-2026b
 	>=dev-python/uv-0.6.7
@@ -1407,6 +1398,10 @@ DEPEND="${RDEPEND}"
 # upstream, and the aarch64 ones cannot be inspected or stripped by an x86_64
 # toolchain, so skip the pre-stripped and soname QA checks for the whole tree.
 QA_PREBUILT="usr/lib*/python*/site-packages/kiro_crew/_vendor/llama_cpp_libs/*"
+# Those libraries are private to kiro_crew (loaded through ctypes by path), and
+# libllama.so.0 has a public soname: never let them satisfy another package's
+# soname dependency.
+PROVIDES_EXCLUDE="usr/lib*/python*/site-packages/kiro_crew/_vendor/llama_cpp_libs/*"
 
 distutils_enable_tests pytest
 
@@ -1480,9 +1475,7 @@ python_prepare_all() {
 		"${k}"/builtin_skills/computer-use
 	_kirocrew_remove_feature remote \
 		"${k}"/builtin_skills/remote-crew-microvm
-	_kirocrew_remove_feature channels \
-		src/kirocrew_channel_slack \
-		src/kirocrew_channel_bot_messaging
+	_kirocrew_remove_feature channels
 	_kirocrew_remove_feature voice
 	_kirocrew_remove_feature apps
 
@@ -1509,6 +1502,26 @@ python_prepare_all() {
 
 src_install() {
 	distutils-r1_src_install
+
+	# Upstream builds one wheel for every platform, so it carries the llama.cpp
+	# libraries of all of them (_vendor/llama_cpp_libs/<platform>/); the gateway
+	# loads only the running machine's (_llama_lib_path) and `kirocrew doctor`
+	# checks only that one. Keep this architecture's and drop the rest, which
+	# can never load here.
+	local keep
+	case ${ARCH} in
+		amd64) keep="linux_x86_64" ;;
+		arm64) keep="linux_aarch64 linux_aarch64_dotprod" ;;
+		*) die "no bundled llama.cpp libraries for ARCH=${ARCH}" ;;
+	esac
+	local libs dir
+	for libs in "${ED}"/usr/lib/python3*/site-packages/kiro_crew/_vendor/llama_cpp_libs; do
+		[[ -d ${libs} ]] || die "bundled llama.cpp libraries not found in the image"
+		for dir in "${libs}"/*/; do
+			dir=${dir%/}
+			has "${dir##*/}" ${keep} || rm -r "${dir}" || die
+		done
+	done
 
 	systemd_dounit "${FILESDIR}/kirocrew.service"
 	insinto /etc/kirocrew
