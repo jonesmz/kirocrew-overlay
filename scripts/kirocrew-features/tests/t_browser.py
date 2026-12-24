@@ -1,3 +1,4 @@
+import os
 import asyncio
 from pathlib import Path
 
@@ -14,7 +15,7 @@ print("dispatch browser:", str(mcp_tools.dispatch("browser", {"op": "navigate"})
 print("browse_denied:", browse_denied(audit=False))
 
 # An install an earlier build left on disk is ignored.
-home = Path("/tmp/kct/home2")
+home = Path(os.environ["HOME"]) / "harness-home"
 (home / "browser-harness/venv/bin").mkdir(parents=True, exist_ok=True)
 (home / "browser-harness/venv/bin/python").write_text("")
 (home / "browser-harness/kirocrew-harness.json").write_text('{"version": "0.1.13"}')

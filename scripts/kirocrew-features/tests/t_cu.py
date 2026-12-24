@@ -1,3 +1,4 @@
+import os
 from kiro_crew import mcp_computer
 from kiro_crew.agent_parts import spec_build
 from kiro_crew.computer_use import enable_state
@@ -15,7 +16,7 @@ print("spec mounts kirocrew-computer:", spec_build._computer_use_spec_gate())
 print("server lists tools:", len(mcp_computer._list_tools()))
 print("linux asset:", pin.asset_for(pin.OS_LINUX), "| assets pinned:", len(pin.ASSETS))
 try:
-    install.install("/tmp/kct/home")
+    install.install(os.environ["HOME"])
     print("NOT REFUSED")
 except install.InstallError as e:
     print("install refused:", e)

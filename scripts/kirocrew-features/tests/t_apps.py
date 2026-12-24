@@ -1,3 +1,4 @@
+import os
 import asyncio
 import json
 from pathlib import Path
@@ -28,8 +29,8 @@ print("retired built-in keeps its state:", manager_records._read_enabled({"name"
 
 for what, call in (
     ("enable", lambda: manager.enable_app("file-explorer")),
-    ("install", lambda: manager.install_app(Path("/tmp/x"), expected_name="x")),
-    ("update", lambda: manager.update_app(Path("/tmp/x"))),
+    ("install", lambda: manager.install_app(Path(os.environ["HOME"]) / "x", expected_name="x")),
+    ("update", lambda: manager.update_app(Path(os.environ["HOME"]) / "x")),
     ("register", lambda: manager.register_external_app("x", "1", "X")),
 ):
     r = call()
@@ -40,7 +41,7 @@ print("adoption stage:", asyncio.run(builtin_adoption_apply.staging_loop()),
       "| apply:", asyncio.run(builtin_adoption_apply.apply_all()))
 print("auto-update loop:", asyncio.run(auto_update.run_forever(None)))
 print("store fetch skipped:", official_catalog.store_fetch_skipped())
-print("git fetch:", asyncio.run(checkout._git_clone_or_pull("https://example.invalid/x.git", "main", Path("/tmp/x"), [])))
+print("git fetch:", asyncio.run(checkout._git_clone_or_pull("https://example.invalid/x.git", "main", Path(os.environ["HOME"]) / "x", [])))
 
 names = mcp_tools.build_tool_names()
 print("app_store_search listed:", "app_store_search" in names,

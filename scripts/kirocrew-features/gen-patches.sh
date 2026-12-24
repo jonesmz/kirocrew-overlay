@@ -14,7 +14,7 @@
 set -euo pipefail
 src=$(realpath "$1") out=$(realpath "$2") P=$3
 here=$(dirname "$(realpath "$0")")
-work=${KC_WORK:-$(mktemp -d)}/repo
+work=${KC_WORK:-$(mktemp -d -p "${out}")}/repo
 
 if [[ ! -d ${work}/.git ]]; then
 	mkdir -p "${work}"
@@ -28,7 +28,7 @@ cd "${work}"
 build() {
 	local recipe=$1 patch=$2
 	local deletes=${patch%.patch}.deletes newfiles
-	newfiles=$(mktemp -d)
+	newfiles=$(mktemp -d -p "${work%/repo}")
 	git reset -q --hard && git clean -qfdx
 	: > "${deletes}"
 	( cd "${here}" && KC_TREE="${work}" KC_DELETES="${deletes}" KC_NEWFILES="${newfiles}" python3 "${recipe}.py" )

@@ -14,7 +14,7 @@ from kiro_crew.stt import decoder, models
 print("config asks stt:", True, "| stt.enabled:", KiroCrewConfig.load().stt.enabled)
 m = models.resolve(models.DEFAULT_MODEL)
 for name, fn in (("model download", lambda: models._download_blocking(m)),
-                 ("decoder download", lambda: decoder._download_into(decoder.artifact_for(), Path("/tmp/kct/x")))):
+                 ("decoder download", lambda: decoder._download_into(decoder.artifact_for(), Path(os.environ["HOME"]) / "x"))):
     try:
         fn()
         print(name, "NOT REFUSED")
