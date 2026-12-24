@@ -43,8 +43,8 @@ export const GENTOO_SETTINGS_REGISTRY: SettingEntry[] = SETTINGS_REGISTRY.filter
 # hidden tab's panel cannot be reached by URL either.
 edit(
     W + "pages/SettingsPage.tsx",
-    "import { isOverviewDrillView } from './overviewDrillViews'\n",
-    "import { isOverviewDrillView } from './overviewDrillViews'\n"
+    "import { GuideTrustRootRegion } from '../guide/trustRoot'\n",
+    "import { GuideTrustRootRegion } from '../guide/trustRoot'\n"
     "import { GENTOO_HIDDEN_SETTINGS_TABS } from '../gentooFeatures'\n",
 )
 edit(

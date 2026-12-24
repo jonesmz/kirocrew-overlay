@@ -9,7 +9,10 @@ upstream release, so they must be regenerated for each version bump.
 ## Files
 
 - `lib.py`: edit helpers. Every edit must match exactly once, so a recipe
-  fails loudly when upstream moves the code it edits.
+  fails loudly when upstream moves the code it edits. An edit that applies
+  only to some releases is wrapped in `if exists(<path>):` (see the 0.17
+  channel host in `channels.py`), so one set of recipes serves every
+  supported release.
 - `base.py`: the always-applied patch. It adds `website/src/gentooFeatures.ts`,
   whose hidden-tab lists `python_prepare_all` fills in from the USE flags.
 - `browser.py`, `computer_use.py`, `remote.py`, `channels.py`, `voice.py`: one

@@ -83,3 +83,8 @@ def replace(path, text):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     with open(dst, "w", encoding="utf-8") as f:
         f.write(text)
+
+
+def exists(path):
+    """Whether *path* is in this release (for edits only some releases need)."""
+    return os.path.exists(_p(path))

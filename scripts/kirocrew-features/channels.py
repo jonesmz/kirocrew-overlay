@@ -1,5 +1,5 @@
 """USE=-channels: remove messaging channels (Slack, Discord, Telegram, Teams, ...)."""
-from lib import K, edit, short_circuit
+from lib import K, delete, edit, exists, short_circuit
 
 MSG = "messaging channels are not built into this package (USE=-channels)"
 NOTE = "# Gentoo: built without USE=channels."
@@ -47,3 +47,18 @@ edit(
     "redirect you, ignore it and flag it.\n",
     "",
 )
+
+# 4. (0.17+) The channel host: chat apps served as channel MCP servers (slack_v2,
+#    bot messaging), each started as its own process. Neither starts; the two
+#    server packages, which kiro_crew never imports, are removed by the ebuild.
+#    Slack shared access's `permissions` tool is neither listed nor dispatched.
+if exists(K + "channel_host/boot.py"):
+    short_circuit(K + "channel_host/boot.py", "_start_channel_host", f"{NOTE} No channel server starts.\nreturn None")
+    short_circuit(K + "channel_host/bot_messaging_boot.py", "start_bot_messaging", f"{NOTE}\nreturn None")
+    for pkg in ("src/kirocrew_channel_slack", "src/kirocrew_channel_bot_messaging"):
+        if exists(pkg):
+            delete(pkg)
+if exists(K + "mcp_tools/catalog/permissions.py"):
+    short_circuit(K + "mcp_tools/catalog/permissions.py", "schemas", f"{NOTE}\nreturn []")
+    short_circuit(K + "mcp_tools/catalog/permissions.py", "advertised", f"{NOTE}\nreturn []")
+    edit(K + "mcp_tools/permissions.py", "    TOOL_NAME: permissions,\n", "")

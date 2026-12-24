@@ -15,3 +15,24 @@ for ch in ("slack", "discord", "telegram"):
           "inbound:", identity._channel_inbound_permitted_sync(ch),
           "outbound:", identity._channel_outbound_permitted_sync(ch),
           "| send_message:", _vet_channel_governance("s", ch))
+
+# 0.17 and later: the channel host and Slack shared access's permissions tool.
+try:
+    from kiro_crew.channel_host import boot as host_boot
+    from kiro_crew.channel_host import bot_messaging_boot
+except ImportError:
+    host_boot = None
+if host_boot is not None:
+    import asyncio
+
+    class Orch:
+        pass
+
+    o = Orch()
+    asyncio.run(host_boot.start_channel_host(o, lambda m: True))
+    asyncio.run(bot_messaging_boot.start_bot_messaging(o, lambda m: True))
+    print("channel host started anything:", any(k.startswith("_") and "task" in k for k in vars(o)),
+          "| settled:", getattr(o, "_bot_slack_settled", None),
+          "| bot messaging task:", getattr(o, "_bot_messaging_task", None))
+    print("permissions listed:", "permissions" in names,
+          "| dispatch:", str(mcp_tools.dispatch("permissions", {}))[:30])

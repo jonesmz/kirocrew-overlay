@@ -1,0 +1,122 @@
+Gentoo: let USE flags leave Settings tabs and sections out of the dashboard.
+
+Adds website/src/gentooFeatures.ts with two lists, filled in by the ebuild's
+src_prepare from USE flags, and makes the Settings tab rail, the Security
+panel's section rail and the settings search skip what is on them. Applied on
+every build; with both lists empty (every flag on) the dashboard is upstream's.
+The per-feature patches (kirocrew-*-no-*.patch) remove the features themselves.
+
+  .../src/components/commandPalette/providers/settingsProvider.ts |  2 +-
+  website/src/gentooFeatures.ts                                   | 30 +++++++++++++++++++++++++++++
+  website/src/pages/SettingsPage.tsx                              |  4 +++-
+  website/src/pages/settings/SecurityPanel.tsx                    |  5 ++++-
+  website/src/pages/settings/SettingsSearch.tsx                   |  2 +-
+  5 files changed, 39 insertions(+), 4 deletions(-)
+
+diff --git a/website/src/components/commandPalette/providers/settingsProvider.ts b/website/src/components/commandPalette/providers/settingsProvider.ts
+index 49f4acfa..f9f147af 100644
+--- a/website/src/components/commandPalette/providers/settingsProvider.ts
++++ b/website/src/components/commandPalette/providers/settingsProvider.ts
+@@ -8,7 +8,7 @@ import type { NavigateFunction } from 'react-router-dom'
+ import { makeScoreThenNameComparator } from '../../../utils/fuzzyMatch'
+ import { i18nT } from '../../../i18n/t'
+ import type { ResourceProvider, Result } from '../types'
+-import { SETTINGS_REGISTRY } from '../settingsRegistry.gen'
++import { GENTOO_SETTINGS_REGISTRY as SETTINGS_REGISTRY } from '../../../gentooFeatures'
+ import {
+   localizedSettingLabel,
+   scoreSettingEntry,
+diff --git a/website/src/gentooFeatures.ts b/website/src/gentooFeatures.ts
+new file mode 100644
+index 00000000..92ec4879
+--- /dev/null
++++ b/website/src/gentooFeatures.ts
+@@ -0,0 +1,30 @@
++/**
++ * Gentoo: what this build leaves out of Settings.
++ *
++ * The ebuild fills both lists in src_prepare, one entry per feature a USE flag
++ * removes. Empty lists are upstream's Settings. A hidden tab or section is also
++ * left out of the settings search, and a link to it opens the first tab instead.
++ */
++
++import { SETTINGS_REGISTRY } from './components/commandPalette/settingsRegistry.gen'
++import type { SettingEntry } from './components/commandPalette/settingsTypes'
++
++/** Settings tab keys (`/settings/<key>`). */
++export const GENTOO_HIDDEN_SETTINGS_TABS: ReadonlySet<string> = new Set<string>([
++  /* @GENTOO_HIDDEN_SETTINGS_TABS@ */
++])
++
++/** `<tab>/<section>` pairs of a tab's own section rail (`/settings/<tab>/<section>`). */
++export const GENTOO_HIDDEN_SETTINGS_SECTIONS: ReadonlySet<string> = new Set<string>([
++  /* @GENTOO_HIDDEN_SETTINGS_SECTIONS@ */
++])
++
++/** Whether a settings-search entry points at something this build removed. */
++export function gentooHidesSetting(entry: SettingEntry): boolean {
++  if (GENTOO_HIDDEN_SETTINGS_TABS.has(entry.tab)) return true
++  const section = entry.params?.section
++  return section !== undefined && GENTOO_HIDDEN_SETTINGS_SECTIONS.has(`${entry.tab}/${section}`)
++}
++
++/** The settings search's registry, without what this build removed. */
++export const GENTOO_SETTINGS_REGISTRY: SettingEntry[] = SETTINGS_REGISTRY.filter(e => !gentooHidesSetting(e))
+diff --git a/website/src/pages/SettingsPage.tsx b/website/src/pages/SettingsPage.tsx
+index 8a92c7db..b84f5ecf 100644
+--- a/website/src/pages/SettingsPage.tsx
++++ b/website/src/pages/SettingsPage.tsx
+@@ -91,6 +91,7 @@ import { usePreviewFlag } from '../hooks/usePreviewFlag'
+ import { useConfigPendingCount } from './settings/configPendingQuery'
+ import { PREVIEW_SESSION_ENVIRONMENTS, PREVIEW_WEBHOOKS } from '../utils/previewFlags'
+ import { GuideTrustRootRegion } from '../guide/trustRoot'
++import { GENTOO_HIDDEN_SETTINGS_TABS } from '../gentooFeatures'
+ import { USAGE_PAGE_DRILL_VIEW } from './overviewDrillViews'
+ // Group headers double as the grouping KEY (SidePanelLayout starts a new header
+ // whenever this string changes), so they are resolved inside `buildTabs()` —
+@@ -303,7 +304,8 @@ export default function SettingsPage() {
+     (t.key !== 'webhooks' || webhooksPreview)
+     && (t.key !== 'kiro-account' || kiroSignInOffered || kiroAccountEntry)
+     && (t.key !== 'session-environments' || sessionEnvironmentsPreview)
+-    && (t.key !== 'people' || sharedCrewPreview),
++    && (t.key !== 'people' || sharedCrewPreview)
++    && !GENTOO_HIDDEN_SETTINGS_TABS.has(t.key),
+   )
+   // Review nudge: dot on the Security entry while a settings file edited outside
+   // the dashboard waits for Apply or Discard there.
+diff --git a/website/src/pages/settings/SecurityPanel.tsx b/website/src/pages/settings/SecurityPanel.tsx
+index fee7a131..0efb4189 100644
+--- a/website/src/pages/settings/SecurityPanel.tsx
++++ b/website/src/pages/settings/SecurityPanel.tsx
+@@ -43,6 +43,7 @@ import { BrowserSecuritySection } from './SecurityPanelBrowser'
+ import { FEATURES, LayersSection } from './SecurityPanelLayers'
+ import { GovernancePolicyViewer } from './SecurityPanelGovernance'
+ import { ConfigPendingCards } from './SecurityPanelConfigPending'
++import { GENTOO_HIDDEN_SETTINGS_SECTIONS } from '../../gentooFeatures'
+ import { ApprovalModesSection } from './SecurityPanelApprovalModes'
+ export { trustFailureMessage, registryTrustFailureMessage } from './SecurityPanelTrust'
+ export { RedactionAllowedHostsCard, RedactionSection } from './SecurityPanelRedaction'
+@@ -265,7 +266,9 @@ export function SecurityPanel({ basePath }: { basePath?: string } = {}) {
+     }
+   }
+ 
+-  const items = SECURITY_SECTIONS.map(section => {
++  const items = SECURITY_SECTIONS.filter(
++    section => !GENTOO_HIDDEN_SETTINGS_SECTIONS.has(`security/${section.key}`),
++  ).map(section => {
+     const summary = summaryFor(section.key)
+     return {
+       key: section.key,
+diff --git a/website/src/pages/settings/SettingsSearch.tsx b/website/src/pages/settings/SettingsSearch.tsx
+index b9a03342..6e022777 100644
+--- a/website/src/pages/settings/SettingsSearch.tsx
++++ b/website/src/pages/settings/SettingsSearch.tsx
+@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState, type Cha
+ import { useNavigate } from 'react-router-dom'
+ import { useSettingsSearchGovernance } from '../../components/commandPalette/useSettingsSearchGovernance'
+ import { Search } from 'lucide-react'
+-import { SETTINGS_REGISTRY } from '../../components/commandPalette/settingsRegistry.gen'
++import { GENTOO_SETTINGS_REGISTRY as SETTINGS_REGISTRY } from '../../gentooFeatures'
+ import {
+   scoreSettingEntry,
+   settingEntryOffered,

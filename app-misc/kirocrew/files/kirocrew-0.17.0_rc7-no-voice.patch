@@ -1,0 +1,114 @@
+Gentoo: build KiroCrew without voice (USE=-voice).
+
+Upstream turns speech-to-text on by default and downloads a whisper.cpp model
+and an audio decoder the first time the microphone is used. This patch removes
+voice at the checks its callers already share:
+
+ * stt.enabled is always off in the config builder, so the dictation socket
+   refuses and the model prewarm and decoder autofetch never run. The model
+   and decoder downloads themselves refuse outright.
+ * The read-aloud endpoint (/api/voice/synthesize) refuses.
+ * The dashboard treats the browser as unable to record, so the microphone,
+   hold-to-talk bar, push-to-talk shortcut and comment dictation never show,
+   and replies have no "Read aloud" item.
+
+The Settings > Voice tab is hidden by the base patch, from the list the ebuild
+fills in. The existing voice USE flag already gates the optional speech
+dependencies (boto3, amazon-transcribe, pywhispercpp).
+
+  src/kiro_crew/config/section_builders.py    | 2 +-
+  src/kiro_crew/dashboard/chat_voice.py       | 2 ++
+  src/kiro_crew/stt/decoder.py                | 4 ++++
+  src/kiro_crew/stt/models.py                 | 2 ++
+  website/src/hooks/useVoiceInput.ts          | 3 ++-
+  website/src/pages/chat/AssistantMessage.tsx | 2 +-
+  6 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/src/kiro_crew/config/section_builders.py b/src/kiro_crew/config/section_builders.py
+index 4696a5f0..99540230 100644
+--- a/src/kiro_crew/config/section_builders.py
++++ b/src/kiro_crew/config/section_builders.py
+@@ -1255,7 +1255,7 @@ def _build_wakatime_config(wakatime_data: dict) -> WakaTimeConfig:
+ def _build_stt_config(stt_data: dict) -> SttConfig:
+     section = SectionReader(SttConfig, stt_data)
+     return SttConfig(
+-        enabled=section.read("enabled", _safe_bool),
++        enabled=False,  # Gentoo: built without USE=voice
+         # The raw value, not ``section.get``: an ABSENT key must reach the
+         # resolver as ``None`` so it takes the edition's default
+         # (``default_stt_provider``) rather than the field's ``local``.
+diff --git a/src/kiro_crew/dashboard/chat_voice.py b/src/kiro_crew/dashboard/chat_voice.py
+index 998ce470..2d27b0db 100644
+--- a/src/kiro_crew/dashboard/chat_voice.py
++++ b/src/kiro_crew/dashboard/chat_voice.py
+@@ -457,6 +457,8 @@ async def api_voice_config(request: web.Request) -> web.Response:
+ 
+ async def api_voice_synthesize(request: web.Request) -> web.Response:
+     """POST /api/voice/synthesize — identified, cancellable provider streaming."""
++    # Gentoo: built without USE=voice.
++    return web.json_response({"error": "voice is not built into this package (USE=-voice)", "code": "voice_removed"}, status=404)
+     denied = await require_owner_for_dashboard_caller(request, "voice.synthesize")
+     if denied is not None:
+         return denied
+diff --git a/src/kiro_crew/stt/decoder.py b/src/kiro_crew/stt/decoder.py
+index e6a58d69..060a01e6 100644
+--- a/src/kiro_crew/stt/decoder.py
++++ b/src/kiro_crew/stt/decoder.py
+@@ -323,6 +323,8 @@ def _download_into(
+     then renamed over the target, so a tampered or truncated transfer never
+     replaces a good decoder and never lands under the name the resolver opens.
+     """
++    # Gentoo: built without USE=voice. Never download a decoder.
++    raise ModelDownloadError("voice is not built into this package (USE=-voice)")
+     target_dir.mkdir(parents=True, exist_ok=True)
+     target = target_dir / artifact.filename
+     remove_stale_staging(target_dir, (artifact.filename,), _STAGING_SUFFIX)
+@@ -651,6 +653,8 @@ async def maybe_autofetch() -> None:
+     and must repair itself by reinstalling, not by downloading one) and whenever
+     the resolver already finds one, so a host with a packaged FFmpeg pays nothing.
+     """
++    # Gentoo: built without USE=voice.
++    return None
+     if platform_compat.is_bundled_interpreter():
+         return
+     # Imported here rather than at module scope: transcribe imports THIS module for
+diff --git a/src/kiro_crew/stt/models.py b/src/kiro_crew/stt/models.py
+index a6af5631..3d6a1f2a 100644
+--- a/src/kiro_crew/stt/models.py
++++ b/src/kiro_crew/stt/models.py
+@@ -814,6 +814,8 @@ def _download_blocking(
+     its status off ``failed`` when that happens, rather than leaving a model that
+     is present on disk reported as a failure until the next ``ensure()``.
+     """
++    # Gentoo: built without USE=voice. Never download a speech model.
++    raise ModelDownloadError("voice is not built into this package (USE=-voice)")
+     target = model_path(model)
+     target.parent.mkdir(parents=True, exist_ok=True)
+     url = _model_url(model)
+diff --git a/website/src/hooks/useVoiceInput.ts b/website/src/hooks/useVoiceInput.ts
+index c18d4f78..a62c6b95 100644
+--- a/website/src/hooks/useVoiceInput.ts
++++ b/website/src/hooks/useVoiceInput.ts
+@@ -23,7 +23,8 @@ function pickMimeType(): string {
+ }
+ 
+ /** True if browser supports mic recording. */
+-export const voiceInputSupported =
++export const voiceInputSupported: boolean =
++  false && // Gentoo: built without USE=voice
+   typeof navigator !== 'undefined' &&
+   typeof navigator.mediaDevices !== 'undefined' &&
+   typeof navigator.mediaDevices.getUserMedia === 'function' &&
+diff --git a/website/src/pages/chat/AssistantMessage.tsx b/website/src/pages/chat/AssistantMessage.tsx
+index 3f91d84a..1e5e4b87 100644
+--- a/website/src/pages/chat/AssistantMessage.tsx
++++ b/website/src/pages/chat/AssistantMessage.tsx
+@@ -491,7 +491,7 @@ const AssistantMessage = memo(function AssistantMessage({ content, isStreaming,
+   // opening empty.
+   const forkItemsInMenu = forkIndex === undefined || !!forkMessageId
+   const oldMenuContext = !!onFork && (shareEnabled || forkItemsInMenu)
+-  const hasSpeak = !!onSpeak && text.trim().length > 0
++  const hasSpeak = false && !!onSpeak && text.trim().length > 0 // Gentoo: built without USE=voice
+   // A crewmate's chat offers "Reply in thread" as a ROW button -- the one action
+   // a thread starts from, so it stays visible. The row's cap is two peer
+   // controls (the max-two-buttons rule): Reply takes one seat and More the

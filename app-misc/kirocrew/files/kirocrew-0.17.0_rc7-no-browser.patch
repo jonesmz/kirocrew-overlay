@@ -1,0 +1,295 @@
+Gentoo: build KiroCrew without the agent browser (USE=-browser).
+
+Upstream cannot be told not to download a pinned Chromium (about 150 MB) and
+pip-install a Browser Harness venv: docs/system-specs/modules/browser.md says of
+the startup auto-install "there is no config key". This patch removes the
+feature at its leaves instead of editing every caller:
+
+ * browser_harness/chromium.py and install.py are replaced by stubs that keep
+   the names other modules import. No download or install code, URLs, archive
+   pins or pip lock (requirements.lock) remain, and the stubs report nothing
+   installed whatever an earlier install left on disk. install._child_env stays
+   real because sdk_extras uses it for its own pip installs.
+ * browse_denied() always answers "denied". Every gateway-side browser entry
+   point asks it, so ops, engine start, Settings, the startup auto-install and
+   repair, the live card, takeover, replay, quick asks and app browser views
+   all refuse, and the dashboard reports browsing as off.
+ * The `browser` MCP tool is deleted: dropped from DOMAIN_MODULES (neither
+   listed nor dispatched), with its handler and catalogue modules.
+ * The system prompt's Browser section is always a short "not available" note,
+   and the web-browse skill is deleted.
+
+The Settings > Browser tab and the Security > Browser section are hidden by the
+base patch, from the list the ebuild fills in.
+
+  src/kiro_crew/browser_harness/chromium.py    |  61 ++++++++++++++++++++++
+  src/kiro_crew/browser_harness/governance.py  |   2 +
+  src/kiro_crew/browser_harness/install.py     | 129 +++++++++++++++++++++++++++++++++++++++++++++++
+  src/kiro_crew/context_assembly/agent_spec.py |   2 +-
+  src/kiro_crew/context_assembly/sections.py   |  12 ++---
+  src/kiro_crew/mcp_tools/__init__.py          |   1 -
+  6 files changed, 197 insertions(+), 10 deletions(-)
+
+diff --git a/src/kiro_crew/browser_harness/chromium.py b/src/kiro_crew/browser_harness/chromium.py
+new file mode 100644
+index 00000000..0da227fb
+--- /dev/null
++++ b/src/kiro_crew/browser_harness/chromium.py
+@@ -0,0 +1,61 @@
++"""Gentoo: Kiro's Chromium is not part of this build (USE=-browser).
++
++Upstream downloads a pinned Chrome for Testing build here. This stub keeps the
++names other modules import; nothing in it downloads, extracts or finds a browser.
++"""
++
++from __future__ import annotations
++
++from collections.abc import Callable
++from dataclasses import dataclass
++from pathlib import Path
++
++CHROMIUM_VERSION = "none"
++BUILD_FULL = "chrome"
++BUILD_HEADLESS_SHELL = "chrome-headless-shell"
++STAGE_DOWNLOADING = "downloading_browser"
++STAGE_EXTRACTING = "extracting_browser"
++
++ProgressCallback = Callable[[str, str], None]
++
++_REMOVED = "browser support is not built into this package (USE=-browser)"
++
++
++class ChromiumDownloadError(RuntimeError):
++    """Always raised: there is nothing to download."""
++
++
++class ChromiumDownloadStopped(ChromiumDownloadError):
++    """Kept for callers that name it."""
++
++
++@dataclass(frozen=True)
++class ChromiumState:
++    """What is on disk for the pinned version: never anything."""
++
++    version: str
++    platform: str | None
++    present: bool
++    executable: Path | None
++    build: str = BUILD_FULL
++
++    def as_dict(self) -> dict[str, object]:
++        return {
++            "version": self.version,
++            "platform": self.platform,
++            "build": self.build,
++            "present": self.present,
++            "executable": str(self.executable) if self.executable else None,
++        }
++
++
++def chromium_state(
++    prefix: Path, platform: str | None = None, *, build: str | None = None
++) -> ChromiumState:
++    """Always absent: this build never uses a downloaded browser."""
++    return ChromiumState(CHROMIUM_VERSION, platform, False, None, build or BUILD_FULL)
++
++
++def download_chromium(prefix: Path, *args: object, **kwargs: object) -> ChromiumState:
++    """Always refuses."""
++    raise ChromiumDownloadError(_REMOVED)
+diff --git a/src/kiro_crew/browser_harness/governance.py b/src/kiro_crew/browser_harness/governance.py
+index 65300596..818016f0 100644
+--- a/src/kiro_crew/browser_harness/governance.py
++++ b/src/kiro_crew/browser_harness/governance.py
+@@ -73,6 +73,8 @@ class BrowsingDenied(RuntimeError):
+ 
+ def browse_denied(session_key: str = DASHBOARD_SURFACE_KEY, *, audit: bool = True) -> bool:
+     """Whether the ceiling denies web browsing for *session_key*. Fail-closed. Blocking."""
++    # Gentoo: built without USE=browser. Browsing is always denied.
++    return True
+     from kiro_crew.platform.governance_profiles import governance_permits, vet_and_audit
+ 
+     try:
+diff --git a/src/kiro_crew/browser_harness/install.py b/src/kiro_crew/browser_harness/install.py
+new file mode 100644
+index 00000000..11ddc74a
+--- /dev/null
++++ b/src/kiro_crew/browser_harness/install.py
+@@ -0,0 +1,129 @@
++"""Gentoo: the Browser Harness engine is not part of this build (USE=-browser).
++
++Upstream builds a pip venv for Browser Harness and downloads Chromium here. This
++stub keeps the names other modules import. It installs nothing and reports nothing
++installed, whatever an earlier install left on disk.
++"""
++
++from __future__ import annotations
++
++import os
++from collections.abc import Callable, Coroutine, Mapping
++from dataclasses import dataclass
++from pathlib import Path
++from typing import Any
++
++from kiro_crew.browser_harness import HARNESS_VERSION, chromium
++
++PREFIX_LEAF = "browser-harness"
++LOCK_FILE = Path(__file__).with_name("requirements.lock")
++MARKER_FILE = "kirocrew-harness.json"
++VENV_DIR_NAME = "venv"
++
++STAGE_PREPARING = "preparing"
++STAGE_CREATING_VENV = "creating_venv"
++STAGE_INSTALLING_HARNESS = "installing_harness"
++STAGE_FINISHING = "finishing"
++STAGES: tuple[str, ...] = (
++    STAGE_PREPARING,
++    STAGE_CREATING_VENV,
++    STAGE_INSTALLING_HARNESS,
++    chromium.STAGE_DOWNLOADING,
++    chromium.STAGE_EXTRACTING,
++    STAGE_FINISHING,
++)
++COMPONENT_HARNESS = "harness"
++COMPONENT_CHROMIUM = "chromium"
++COMPONENTS: tuple[str, ...] = (COMPONENT_HARNESS, COMPONENT_CHROMIUM)
++ERROR_DETAIL_CAP = 2000
++
++ProgressCallback = Callable[[str, str], None]
++
++_REMOVED = "browser support is not built into this package (USE=-browser)"
++_SCRUBBED_ENV_PREFIXES: tuple[str, ...] = ("PYTHON", "PIP_")
++
++
++class InstallError(RuntimeError):
++    """A step failed; ``detail`` is the bounded, operator-readable reason."""
++
++    def __init__(self, stage: str, detail: str) -> None:
++        super().__init__(f"{stage}: {detail}")
++        self.stage = stage
++        self.detail = detail[-ERROR_DETAIL_CAP:]
++
++
++@dataclass(frozen=True)
++class InstallState:
++    """What is installed under the prefix: never anything."""
++
++    prefix: Path
++    installed: bool
++    version: str | None
++    python: Path | None
++    chromium: chromium.ChromiumState
++    error: str | None = None
++
++    def as_dict(self) -> dict[str, Any]:
++        return {
++            "installed": self.installed,
++            "version": self.version,
++            "wanted_version": HARNESS_VERSION,
++            "prefix": str(self.prefix),
++            "chromium": self.chromium.as_dict(),
++            "error": self.error,
++        }
++
++
++def harness_prefix(home: Path) -> Path:
++    return Path(home) / PREFIX_LEAF
++
++
++def install_state(home: Path) -> InstallState:
++    """Never installed."""
++    prefix = harness_prefix(home)
++    return InstallState(
++        prefix=prefix,
++        installed=False,
++        version=None,
++        python=None,
++        chromium=chromium.chromium_state(prefix),
++        error=_REMOVED,
++    )
++
++
++def harness_current(home: Path) -> bool:
++    return False
++
++
++def broke_after_install(home: Path) -> bool:
++    return False
++
++
++async def install(
++    home: Path,
++    progress: ProgressCallback | None = None,
++    *,
++    components: tuple[str, ...] = COMPONENTS,
++    refresh: bool = False,
++    before_clear: Callable[[], Coroutine[Any, Any, None]] | None = None,
++) -> InstallState:
++    """Always refuses."""
++    raise InstallError(STAGE_PREPARING, _REMOVED)
++
++
++def install_sync(home: Path, *args: object, **kwargs: object) -> InstallState:
++    """Always refuses."""
++    raise InstallError(STAGE_PREPARING, _REMOVED)
++
++
++def _child_env(base: Mapping[str, str] | None = None) -> dict[str, str]:
++    """The gateway's environment minus the ``PYTHON*`` and ``PIP_*`` families, plus our three.
++
++    Unchanged from upstream: ``sdk_extras`` uses it for its own pip installs.
++    """
++    source = os.environ if base is None else base
++    env = {k: v for k, v in source.items() if not k.upper().startswith(_SCRUBBED_ENV_PREFIXES)}
++    env["PYTHONIOENCODING"] = "utf-8"
++    env["PIP_NO_INPUT"] = "1"
++    env["PIP_CONFIG_FILE"] = os.devnull
++    return env
+diff --git a/src/kiro_crew/context_assembly/agent_spec.py b/src/kiro_crew/context_assembly/agent_spec.py
+index f2f1f53d..c2e0ebcc 100644
+--- a/src/kiro_crew/context_assembly/agent_spec.py
++++ b/src/kiro_crew/context_assembly/agent_spec.py
+@@ -908,7 +908,7 @@ def _resolve_prompt_templates(
+         )
+ 
+     if _sections.BROWSER_BEGIN in prompt or _sections.BROWSER_END in prompt:
+-        available = _live_browser_gate() if browser is None else browser
++        available = False  # Gentoo: built without USE=browser
+         prompt = _sections.browser_section(prompt, available)
+ 
+     if _sections.PINNED_MEMORY_TOKEN in prompt:
+diff --git a/src/kiro_crew/context_assembly/sections.py b/src/kiro_crew/context_assembly/sections.py
+index 393a041c..66979de5 100644
+--- a/src/kiro_crew/context_assembly/sections.py
++++ b/src/kiro_crew/context_assembly/sections.py
+@@ -753,14 +753,10 @@ _BROWSER_SPAN = re.compile(
+ _BROWSER_UNAVAILABLE = (
+     "## Browser\n"
+     "\n"
+-    "Not available in this session: browsing is not set up on this host (the browser\n"
+-    "engine is not installed), so the `browser` tool refuses every op. Read pages with\n"
+-    "`web_fetch` / `web_search`, and tell a user who needs a real browser that they can\n"
+-    "install it from Settings → Browser (one click). The `web-preview` marker still\n"
+-    "shows a local dev server in the dashboard's Preview tab and needs no browser\n"
+-    "engine: read the `web-preview` skill first. If a `browser` call works anyway,\n"
+-    "browsing was set up after this session started: read the `web-browse` skill before\n"
+-    "you drive a page."
++    "Not available: this installation was built without a browser. Read pages with\n"
++    "`web_fetch` / `web_search`. The `web-preview` marker still shows a local dev server\n"
++    "in the dashboard's Preview tab and needs no browser engine: read the `web-preview`\n"
++    "skill first."
+ )
+ 
+ 
+diff --git a/src/kiro_crew/mcp_tools/__init__.py b/src/kiro_crew/mcp_tools/__init__.py
+index 2e68f1cf..cc9ef8c3 100644
+--- a/src/kiro_crew/mcp_tools/__init__.py
++++ b/src/kiro_crew/mcp_tools/__init__.py
+@@ -42,7 +42,6 @@ DOMAIN_MODULES: tuple[str, ...] = (
+     "knowledge",
+     "sessions",
+     "workflows",
+-    "browser",
+     "server_request",
+     "code_channels",
+     "resources",

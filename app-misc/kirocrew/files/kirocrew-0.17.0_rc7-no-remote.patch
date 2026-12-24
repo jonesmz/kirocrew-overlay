@@ -1,0 +1,213 @@
+Gentoo: build KiroCrew without remote access (USE=-remote).
+
+Upstream turns Remote Control on by default for a personal Kiro sign-in, so the
+gateway dials out to Kiro's relay on port 443 unasked. This patch removes every
+way into or out of this Crew other than its own dashboard, each at the one
+check its callers already share:
+
+ * Remote Control and the generic tunnel: the LTS edition's "tunnel" lock ("no
+   tunnel or relay is started, and the relay viewer stays off") is held in
+   every edition, so the relay host, the relay viewer and the tunnel never
+   start and their config keys report as locked. relay_requested() is always
+   False as well.
+ * Remote Crew: the instances config builder always yields enabled,
+   crew_reads_enabled and pane_relay off, so no SSH or SSM tunnel manager is
+   created and /api/instances answers instances_disabled. The session tools
+   lose their remote-crew `crew` argument, and the remote-crew-microvm skill is
+   deleted.
+ * Tailnet access: tailnet.policy_off() is always True, which refuses
+   `tailscale serve` publishing (dashboard, phone setup and
+   `kirocrew tailnet up`) and the tailnet origin.
+ * Connect your phone: no connection method is listed, which hides the
+   sidebar row, and both credential mints (the QR code and the sign-in link)
+   refuse.
+ * Shared Crew and connected computers, which ride the relay, the tailnet or
+   the Remote Crew forward: both switches always read off.
+
+The Settings > Remote Crew and People tabs and the Security > Tailnet section
+are hidden by the base patch, from the lists the ebuild fills in.
+
+  src/kiro_crew/config/section_builders.py           |  7 ++++---
+  src/kiro_crew/connected_computers/flag.py          |  3 ++-
+  src/kiro_crew/dashboard/handlers/mobile_connect.py | 12 +++++++++++-
+  src/kiro_crew/dashboard/tailnet.py                 |  7 ++++++-
+  src/kiro_crew/edition_locks.py                     |  9 ++++++++-
+  src/kiro_crew/mcp_tools/catalog/sessions.py        |  8 ++++++++
+  src/kiro_crew/remote_control/hosting.py            |  2 ++
+  src/kiro_crew/shared_crew/preview.py               |  3 ++-
+  8 files changed, 43 insertions(+), 8 deletions(-)
+
+diff --git a/src/kiro_crew/config/section_builders.py b/src/kiro_crew/config/section_builders.py
+index 4696a5f0..c29e072d 100644
+--- a/src/kiro_crew/config/section_builders.py
++++ b/src/kiro_crew/config/section_builders.py
+@@ -709,9 +709,10 @@ def _build_instances_config(
+ ) -> InstancesConfig:
+     section = SectionReader(InstancesConfig, instances_data)
+     return InstancesConfig(
+-        enabled=bool(section.get("enabled")),
+-        crew_reads_enabled=bool(section.get("crew_reads_enabled")),
+-        pane_relay=bool(section.get("pane_relay")),
++        # Gentoo: built without USE=remote.
++        enabled=False,
++        crew_reads_enabled=False,
++        pane_relay=False,
+         warm_set_cap=section.read("warm_set_cap", _safe_int),
+         default_destination=clean_crew_ref(section.get("default_destination")),
+         tunnel_base_port=section.read("tunnel_base_port", _safe_int),
+diff --git a/src/kiro_crew/connected_computers/flag.py b/src/kiro_crew/connected_computers/flag.py
+index 637fbb48..ecd5add8 100644
+--- a/src/kiro_crew/connected_computers/flag.py
++++ b/src/kiro_crew/connected_computers/flag.py
+@@ -70,7 +70,7 @@ def _shared_crew_active() -> bool:
+ 
+ def preview_on(cfg: Any = None) -> bool:
+     """New work is admitted only by an authoritative enabled switch."""
+-    return local_switch(cfg) is True
++    return False  # Gentoo: built without USE=remote
+ 
+ 
+ def live_preview_on() -> bool:
+@@ -79,6 +79,7 @@ def live_preview_on() -> bool:
+     For the connector socket's request path (its token-auth exemption and its
+     route), which runs on the event loop and so never reads the config file.
+     """
++    return False  # Gentoo: built without USE=remote
+     try:
+         from kiro_crew.config import live
+ 
+diff --git a/src/kiro_crew/dashboard/handlers/mobile_connect.py b/src/kiro_crew/dashboard/handlers/mobile_connect.py
+index 7cc5d575..4c30f50b 100644
+--- a/src/kiro_crew/dashboard/handlers/mobile_connect.py
++++ b/src/kiro_crew/dashboard/handlers/mobile_connect.py
+@@ -45,6 +45,11 @@ _DASHBOARD_SURFACE_KEY = "dashboard:ui"
+ 
+ 
+ def _governed_methods() -> list[dict[str, str]]:
++    # Gentoo: built without USE=remote. No way to connect a phone is offered.
++    return []
++
++
++def _upstream_governed_methods() -> list[dict[str, str]]:
+     """Seam read + governance filter, shared by the endpoint and future callers.
+ 
+     ``safe_context_call`` fallback is ``[]``: a degraded seam read HIDES the
+@@ -136,7 +141,12 @@ async def api_mobile_connect_methods(request: web.Request) -> web.Response:
+     return web.json_response({"methods": methods})
+ 
+ 
+-def mint_denied_reason(method_id: str) -> str:
++def mint_denied_reason(method_id: str) -> str:  # noqa: ARG001
++    # Gentoo: built without USE=remote. Never mint a phone credential.
++    return "remote access is not built into this package (USE=-remote)"
++
++
++def _upstream_mint_denied_reason(method_id: str) -> str:
+     """Deployment + governance re-check for a mint endpoint acting on *method_id*.
+ 
+     Returns ``""`` when permitted, else a short reason. The listing above may
+diff --git a/src/kiro_crew/dashboard/tailnet.py b/src/kiro_crew/dashboard/tailnet.py
+index 3e401d66..be239532 100644
+--- a/src/kiro_crew/dashboard/tailnet.py
++++ b/src/kiro_crew/dashboard/tailnet.py
+@@ -626,7 +626,12 @@ def probe_daemon() -> DaemonProbe:
+ POLICY_OFF_DETAIL = "Tailnet is off by policy."
+ 
+ 
+-def policy_off(*, audit_tool: str = "") -> bool:
++def policy_off(*, audit_tool: str = "") -> bool:  # noqa: ARG001
++    # Gentoo: built without USE=remote. Tailnet access is always off.
++    return True
++
++
++def _upstream_policy_off(*, audit_tool: str = "") -> bool:
+     """True in an LTS build whose policy does not turn tailnet access on.
+ 
+     One boolean, ``capabilities.tailnet_origin``, asked of the policy layer alone
+diff --git a/src/kiro_crew/edition_locks.py b/src/kiro_crew/edition_locks.py
+index 23abbdb3..34f81e22 100644
+--- a/src/kiro_crew/edition_locks.py
++++ b/src/kiro_crew/edition_locks.py
+@@ -61,6 +61,9 @@ UNKEYED_LOCKS: Dict[str, str] = {
+ #: Config path prefix of every Feature Preview switch (``dashboard.feature_previews.<name>``).
+ FEATURE_PREVIEWS_PATH = "dashboard.feature_previews"
+ 
++#: Gentoo: controls this build locks in every edition (USE=-remote).
++GENTOO_LOCKS: frozenset[str] = frozenset({"tunnel"})
++
+ #: config.json path -> the control whose lock makes that local value inert.
+ CONFIG_PATH_LOCKS: Dict[str, str] = {
+     "tunnel.enabled": "tunnel",
+@@ -86,6 +89,8 @@ def local_enable_locked(control: str) -> bool:
+     reason = UNKEYED_LOCKS[control]
+     from kiro_crew.edition import is_lts
+ 
++    if control in GENTOO_LOCKS:
++        return True
+     if not is_lts():
+         return False
+     with _logged_lock:
+@@ -120,7 +125,7 @@ def locked_controls() -> "tuple[str, ...]":
+     """Every control this build locks, for a setting API to report. Empty on oss."""
+     from kiro_crew.edition import is_lts
+ 
+-    return tuple(sorted(UNKEYED_LOCKS)) if is_lts() else ()
++    return tuple(sorted(UNKEYED_LOCKS)) if is_lts() else tuple(sorted(GENTOO_LOCKS))
+ 
+ 
+ def config_path_locked(path: str) -> bool:
+@@ -128,6 +133,8 @@ def config_path_locked(path: str) -> bool:
+     from kiro_crew.edition import is_lts
+ 
+     in_previews = path == FEATURE_PREVIEWS_PATH or path.startswith(FEATURE_PREVIEWS_PATH + ".")
++    if CONFIG_PATH_LOCKS.get(path) in GENTOO_LOCKS:
++        return True
+     return (path in CONFIG_PATH_LOCKS or in_previews) and is_lts()
+ 
+ 
+diff --git a/src/kiro_crew/mcp_tools/catalog/sessions.py b/src/kiro_crew/mcp_tools/catalog/sessions.py
+index ba5d89c9..8786ec0c 100644
+--- a/src/kiro_crew/mcp_tools/catalog/sessions.py
++++ b/src/kiro_crew/mcp_tools/catalog/sessions.py
+@@ -13,6 +13,14 @@ TOOL_CALL_OUTPUT_MAX_CHARS = 8_000
+ 
+ 
+ def schemas() -> list[dict[str, Any]]:
++    """Upstream's descriptors without the remote-crew `crew` argument (Gentoo, USE=-remote)."""
++    tools = _upstream_schemas()
++    for tool in tools:
++        tool.get("inputSchema", {}).get("properties", {}).pop("crew", None)
++    return tools
++
++
++def _upstream_schemas() -> list[dict[str, Any]]:
+     """Descriptors for the sessions tools."""
+     return [
+         {
+diff --git a/src/kiro_crew/remote_control/hosting.py b/src/kiro_crew/remote_control/hosting.py
+index d977d1c9..d0f5cc7e 100644
+--- a/src/kiro_crew/remote_control/hosting.py
++++ b/src/kiro_crew/remote_control/hosting.py
+@@ -92,6 +92,8 @@ def relay_requested(tunnel: Any) -> bool:
+     decide: ``False``, a string or a number left by a hand edit, and a stand-in
+     object's attribute all read as off.
+     """
++    # Gentoo: built without USE=remote. Never host through the relay.
++    return False
+     value = getattr(tunnel, "relay_enabled", False)
+     if value is True:
+         return True
+diff --git a/src/kiro_crew/shared_crew/preview.py b/src/kiro_crew/shared_crew/preview.py
+index 35598c59..94b5b9db 100644
+--- a/src/kiro_crew/shared_crew/preview.py
++++ b/src/kiro_crew/shared_crew/preview.py
+@@ -100,7 +100,8 @@ def preview_enabled() -> bool:
+     The environment override, or the stored choice as it was when this process
+     started.
+     """
+-    return env_override() or snapshot_at_start()
++    # Gentoo: built without USE=remote. Shared Crew never runs.
++    return False
+ 
+ 
+ @dataclass(frozen=True)
