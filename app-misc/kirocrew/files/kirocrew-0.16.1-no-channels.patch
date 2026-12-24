@@ -12,6 +12,11 @@ transport already shares:
  * The Slack-only tools (delete_message, update_message, read_slack_profile,
    read_slack_history) and every code_channel_* tool are neither listed nor
    dispatched, and the shipped prompt loses its Slack thread line.
+ * 0.17 and later: the channel host never starts a channel server (slack_v2,
+   bot messaging), and Slack shared access's `permissions` tool is neither
+   listed nor dispatched. The ebuild removes the two channel server packages
+   (kirocrew_channel_slack, kirocrew_channel_bot_messaging), which kiro_crew
+   never imports, so their mcp dependency is only needed with USE=channels.
 
 The kiro_crew.slack package stays: it is also the gateway's core (the slack-sdk
 dependency stays with it). The Settings > Messaging Channels tab is hidden by

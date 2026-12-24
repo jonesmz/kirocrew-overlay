@@ -1,0 +1,23 @@
+Gentoo: build KiroCrew without apps (USE=-apps).
+
+Apps are KiroCrew's plugins: Discover (the store), Library (installed apps),
+and the built-in apps upstream moves to their own GitHub repositories and
+downloads at runtime ("former built-in adoption"). This patch removes them at
+the checks every app path shares:
+
+ * Every app reads as disabled (_read_enabled, the one reading of `enabled`
+   every app reader shares), so no app's routes, hooks, backend, agents, MCP
+   servers, crons, skills or sidebar row load. A record write keeps the value
+   on disk, so USE=apps later finds every app as it was left; app data stays.
+ * Enabling, installing, updating and registering an app refuse.
+ * Nothing is downloaded: the default installs, the adoption fetch and its
+   boot-time swap, app auto-update, the store catalog, and the git fetch every
+   registry index, install and adoption clone goes through.
+ * The app_store_search tool and every app tool are gone, and the shipped
+   prompt loses its Apps section.
+ * The dashboard has no Discover or Library row, page or palette entry; the
+   /apps routes redirect home and the palette skips both pages. Task Runner, a core feature in the same sidebar
+   group, is unaffected.
+
+The Security > Third-party apps and Trusted registries sections are hidden by
+the base patch, from the list the ebuild fills in.

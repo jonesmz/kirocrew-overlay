@@ -63,17 +63,17 @@ index 00000000..92ec4879
 +/** The settings search's registry, without what this build removed. */
 +export const GENTOO_SETTINGS_REGISTRY: SettingEntry[] = SETTINGS_REGISTRY.filter(e => !gentooHidesSetting(e))
 diff --git a/website/src/pages/SettingsPage.tsx b/website/src/pages/SettingsPage.tsx
-index f2736564..15e57b54 100644
+index f2736564..32cd1390 100644
 --- a/website/src/pages/SettingsPage.tsx
 +++ b/website/src/pages/SettingsPage.tsx
-@@ -92,6 +92,7 @@ import { useConfigPendingCount } from './settings/configPendingQuery'
+@@ -91,6 +91,7 @@ import { usePreviewFlag } from '../hooks/usePreviewFlag'
+ import { useConfigPendingCount } from './settings/configPendingQuery'
  import { PREVIEW_SESSION_ENVIRONMENTS, PREVIEW_WEBHOOKS } from '../utils/previewFlags'
  import { GuideTrustRootRegion } from '../guide/trustRoot'
- import { isOverviewDrillView } from './overviewDrillViews'
 +import { GENTOO_HIDDEN_SETTINGS_TABS } from '../gentooFeatures'
+ import { isOverviewDrillView } from './overviewDrillViews'
  // Group headers double as the grouping KEY (SidePanelLayout starts a new header
  // whenever this string changes), so they are resolved inside `buildTabs()` —
- // which runs per render — rather than at module load. Translating them at module
 @@ -302,7 +303,8 @@ export default function SettingsPage() {
      (t.key !== 'webhooks' || webhooksPreview)
      && (t.key !== 'kiro-account' || kiroSignInOffered || kiroAccountEntry)

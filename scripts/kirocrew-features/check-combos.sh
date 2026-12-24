@@ -7,12 +7,12 @@
 set -uo pipefail
 work=$1 dir=$(realpath "$2") P=$3
 cd "${work}" || exit 1
-feats=(browser computer-use remote channels voice)
+feats=(browser computer-use remote channels voice apps)
 bad=0
-for ((mask = 0; mask < 32; mask++)); do
+for ((mask = 0; mask < 64; mask++)); do
 	git reset -q --hard && git clean -qfdx
 	list=(gentoo-features)
-	for i in 0 1 2 3 4; do (( mask & (1 << i) )) && list+=("no-${feats[i]}"); done
+	for i in 0 1 2 3 4 5; do (( mask & (1 << i) )) && list+=("no-${feats[i]}"); done
 	log=""
 	for p in "${list[@]}"; do
 		[[ -s ${dir}/${P}-${p}.deletes ]] && xargs -a "${dir}/${P}-${p}.deletes" rm -r --
@@ -23,5 +23,5 @@ for ((mask = 0; mask < 32; mask++)); do
 	[[ -n ${log} ]] && { echo "== ${list[*]}"; echo "${log}"; bad=1; }
 done
 git reset -q --hard && git clean -qfdx
-(( bad )) && echo "some combinations failed" || echo "all 32 combinations apply cleanly"
+(( bad )) && echo "some combinations failed" || echo "all 64 combinations apply cleanly"
 exit "${bad}"

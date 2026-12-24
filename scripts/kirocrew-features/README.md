@@ -1,8 +1,8 @@
 # app-misc/kirocrew feature patches
 
-`app-misc/kirocrew` has five USE flags, all off by default, that remove a
+`app-misc/kirocrew` has six USE flags, all off by default, that remove a
 feature upstream always builds in: `browser`, `computer-use`, `remote`,
-`channels` and `voice`. Each one has a patch in `files/`, applied when the flag
+`channels`, `voice` and `apps`. Each one has a patch in `files/`, applied when the flag
 is off, plus one base patch applied on every build. The patches only match one
 upstream release, so they must be regenerated for each version bump.
 
@@ -15,12 +15,12 @@ upstream release, so they must be regenerated for each version bump.
   supported release.
 - `base.py`: the always-applied patch. It adds `website/src/gentooFeatures.ts`,
   whose hidden-tab lists `python_prepare_all` fills in from the USE flags.
-- `browser.py`, `computer_use.py`, `remote.py`, `channels.py`, `voice.py`: one
-  recipe per flag. Each `.header` file is the description at the top of its
+- `browser.py`, `computer_use.py`, `remote.py`, `channels.py`, `voice.py`,
+  `apps.py`: one recipe per flag. Each `.header` file is the description at the top of its
   patch.
 - `gen-patches.sh`: runs every recipe against an unpacked release and writes
   the patches.
-- `check-combos.sh`: applies all 32 flag combinations the way `eapply` does.
+- `check-combos.sh`: applies all 64 flag combinations the way `eapply` does.
 - `tests/`: behavior checks run against a patched tree (see below).
 
 ## Bumping
@@ -42,7 +42,7 @@ Apply the patches to a copy of the source, removing each flag's paths first,
 the same way the ebuild does. Then run, with the runtime dependencies
 importable (a scratch venv is enough):
 
-    HOME=$(mktemp -d) PYTHONPATH=<tree>/src python tests/t_browser.py   # and t_cu, t_remote, t_channels, t_voice
+    HOME=$(mktemp -d) PYTHONPATH=<tree>/src python tests/t_browser.py   # and t_cu, t_remote, t_channels, t_voice, t_apps
     HOME=$(mktemp -d) python tests/importall.py <tree>/src              # compare with an unpatched tree
 
 `tests/importers.py <tree>/src <module>` lists which modules import a given
