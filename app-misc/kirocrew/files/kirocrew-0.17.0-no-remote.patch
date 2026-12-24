@@ -38,7 +38,7 @@ are hidden by the base patch, from the lists the ebuild fills in.
   8 files changed, 43 insertions(+), 8 deletions(-)
 
 diff --git a/src/kiro_crew/config/section_builders.py b/src/kiro_crew/config/section_builders.py
-index 4696a5f0..c29e072d 100644
+index 4696a5f..c29e072 100644
 --- a/src/kiro_crew/config/section_builders.py
 +++ b/src/kiro_crew/config/section_builders.py
 @@ -709,9 +709,10 @@ def _build_instances_config(
@@ -56,7 +56,7 @@ index 4696a5f0..c29e072d 100644
          default_destination=clean_crew_ref(section.get("default_destination")),
          tunnel_base_port=section.read("tunnel_base_port", _safe_int),
 diff --git a/src/kiro_crew/connected_computers/flag.py b/src/kiro_crew/connected_computers/flag.py
-index 637fbb48..ecd5add8 100644
+index 637fbb4..ecd5add 100644
 --- a/src/kiro_crew/connected_computers/flag.py
 +++ b/src/kiro_crew/connected_computers/flag.py
 @@ -70,7 +70,7 @@ def _shared_crew_active() -> bool:
@@ -77,7 +77,7 @@ index 637fbb48..ecd5add8 100644
          from kiro_crew.config import live
  
 diff --git a/src/kiro_crew/dashboard/handlers/mobile_connect.py b/src/kiro_crew/dashboard/handlers/mobile_connect.py
-index 7cc5d575..4c30f50b 100644
+index 7cc5d57..4c30f50 100644
 --- a/src/kiro_crew/dashboard/handlers/mobile_connect.py
 +++ b/src/kiro_crew/dashboard/handlers/mobile_connect.py
 @@ -45,6 +45,11 @@ _DASHBOARD_SURFACE_KEY = "dashboard:ui"
@@ -107,7 +107,7 @@ index 7cc5d575..4c30f50b 100644
  
      Returns ``""`` when permitted, else a short reason. The listing above may
 diff --git a/src/kiro_crew/dashboard/tailnet.py b/src/kiro_crew/dashboard/tailnet.py
-index 3e401d66..be239532 100644
+index 3e401d6..be23953 100644
 --- a/src/kiro_crew/dashboard/tailnet.py
 +++ b/src/kiro_crew/dashboard/tailnet.py
 @@ -626,7 +626,12 @@ def probe_daemon() -> DaemonProbe:
@@ -125,7 +125,7 @@ index 3e401d66..be239532 100644
  
      One boolean, ``capabilities.tailnet_origin``, asked of the policy layer alone
 diff --git a/src/kiro_crew/edition_locks.py b/src/kiro_crew/edition_locks.py
-index 23abbdb3..34f81e22 100644
+index 12ac44e..8aa836c 100644
 --- a/src/kiro_crew/edition_locks.py
 +++ b/src/kiro_crew/edition_locks.py
 @@ -61,6 +61,9 @@ UNKEYED_LOCKS: Dict[str, str] = {
@@ -166,7 +166,7 @@ index 23abbdb3..34f81e22 100644
  
  
 diff --git a/src/kiro_crew/mcp_tools/catalog/sessions.py b/src/kiro_crew/mcp_tools/catalog/sessions.py
-index ba5d89c9..8786ec0c 100644
+index ba5d89c..8786ec0 100644
 --- a/src/kiro_crew/mcp_tools/catalog/sessions.py
 +++ b/src/kiro_crew/mcp_tools/catalog/sessions.py
 @@ -13,6 +13,14 @@ TOOL_CALL_OUTPUT_MAX_CHARS = 8_000
@@ -185,7 +185,7 @@ index ba5d89c9..8786ec0c 100644
      return [
          {
 diff --git a/src/kiro_crew/remote_control/hosting.py b/src/kiro_crew/remote_control/hosting.py
-index d977d1c9..d0f5cc7e 100644
+index d977d1c..d0f5cc7 100644
 --- a/src/kiro_crew/remote_control/hosting.py
 +++ b/src/kiro_crew/remote_control/hosting.py
 @@ -92,6 +92,8 @@ def relay_requested(tunnel: Any) -> bool:
@@ -198,7 +198,7 @@ index d977d1c9..d0f5cc7e 100644
      if value is True:
          return True
 diff --git a/src/kiro_crew/shared_crew/preview.py b/src/kiro_crew/shared_crew/preview.py
-index 35598c59..94b5b9db 100644
+index 35598c5..94b5b9d 100644
 --- a/src/kiro_crew/shared_crew/preview.py
 +++ b/src/kiro_crew/shared_crew/preview.py
 @@ -100,7 +100,8 @@ def preview_enabled() -> bool:

@@ -43,7 +43,10 @@ the same way the ebuild does. Then run, with the runtime dependencies
 importable (a scratch venv is enough):
 
     HOME=$(mktemp -d) PYTHONPATH=<tree>/src python tests/t_browser.py   # and t_cu, t_remote, t_channels, t_voice, t_apps
-    HOME=$(mktemp -d) python tests/importall.py <tree>/src              # compare with an unpatched tree
+    HOME=$(mktemp -d) python tests/importall.py <tree>/src < <(sleep 3600)   # compare with an unpatched tree
+
+`importall.py` needs a stdin that stays open: a few modules exit the process
+when stdin closes, so `< /dev/null` ends the run silently.
 
 `tests/importers.py <tree>/src <module>` lists which modules import a given
 module and the names they use. That is how each cut point was chosen.

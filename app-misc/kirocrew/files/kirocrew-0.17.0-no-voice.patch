@@ -25,7 +25,7 @@ dependencies (boto3, amazon-transcribe, pywhispercpp).
   6 files changed, 12 insertions(+), 3 deletions(-)
 
 diff --git a/src/kiro_crew/config/section_builders.py b/src/kiro_crew/config/section_builders.py
-index 4696a5f0..99540230 100644
+index 4696a5f..9954023 100644
 --- a/src/kiro_crew/config/section_builders.py
 +++ b/src/kiro_crew/config/section_builders.py
 @@ -1255,7 +1255,7 @@ def _build_wakatime_config(wakatime_data: dict) -> WakaTimeConfig:
@@ -38,7 +38,7 @@ index 4696a5f0..99540230 100644
          # resolver as ``None`` so it takes the edition's default
          # (``default_stt_provider``) rather than the field's ``local``.
 diff --git a/src/kiro_crew/dashboard/chat_voice.py b/src/kiro_crew/dashboard/chat_voice.py
-index 998ce470..2d27b0db 100644
+index 998ce47..2d27b0d 100644
 --- a/src/kiro_crew/dashboard/chat_voice.py
 +++ b/src/kiro_crew/dashboard/chat_voice.py
 @@ -457,6 +457,8 @@ async def api_voice_config(request: web.Request) -> web.Response:
@@ -51,7 +51,7 @@ index 998ce470..2d27b0db 100644
      if denied is not None:
          return denied
 diff --git a/src/kiro_crew/stt/decoder.py b/src/kiro_crew/stt/decoder.py
-index e6a58d69..060a01e6 100644
+index e6a58d6..060a01e 100644
 --- a/src/kiro_crew/stt/decoder.py
 +++ b/src/kiro_crew/stt/decoder.py
 @@ -323,6 +323,8 @@ def _download_into(
@@ -73,7 +73,7 @@ index e6a58d69..060a01e6 100644
          return
      # Imported here rather than at module scope: transcribe imports THIS module for
 diff --git a/src/kiro_crew/stt/models.py b/src/kiro_crew/stt/models.py
-index a6af5631..3d6a1f2a 100644
+index a6af563..3d6a1f2 100644
 --- a/src/kiro_crew/stt/models.py
 +++ b/src/kiro_crew/stt/models.py
 @@ -814,6 +814,8 @@ def _download_blocking(
@@ -86,7 +86,7 @@ index a6af5631..3d6a1f2a 100644
      target.parent.mkdir(parents=True, exist_ok=True)
      url = _model_url(model)
 diff --git a/website/src/hooks/useVoiceInput.ts b/website/src/hooks/useVoiceInput.ts
-index c18d4f78..a62c6b95 100644
+index c18d4f7..a62c6b9 100644
 --- a/website/src/hooks/useVoiceInput.ts
 +++ b/website/src/hooks/useVoiceInput.ts
 @@ -23,7 +23,8 @@ function pickMimeType(): string {
@@ -100,7 +100,7 @@ index c18d4f78..a62c6b95 100644
    typeof navigator.mediaDevices !== 'undefined' &&
    typeof navigator.mediaDevices.getUserMedia === 'function' &&
 diff --git a/website/src/pages/chat/AssistantMessage.tsx b/website/src/pages/chat/AssistantMessage.tsx
-index 3f91d84a..1e5e4b87 100644
+index 3f91d84..1e5e4b8 100644
 --- a/website/src/pages/chat/AssistantMessage.tsx
 +++ b/website/src/pages/chat/AssistantMessage.tsx
 @@ -491,7 +491,7 @@ const AssistantMessage = memo(function AssistantMessage({ content, isStreaming,

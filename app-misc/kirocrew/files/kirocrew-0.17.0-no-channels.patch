@@ -37,7 +37,7 @@ card is Slack's own MCP server, a tool integration, and is not affected.
   11 files changed, 27 insertions(+), 6 deletions(-)
 
 diff --git a/src/kiro_crew/channel_host/boot.py b/src/kiro_crew/channel_host/boot.py
-index 2c9ebe6f..d32b9fd4 100644
+index 2c9ebe6..d32b9fd 100644
 --- a/src/kiro_crew/channel_host/boot.py
 +++ b/src/kiro_crew/channel_host/boot.py
 @@ -267,6 +267,8 @@ async def _start_channel_host(
@@ -50,7 +50,7 @@ index 2c9ebe6f..d32b9fd4 100644
      if task is not None and not task.done():
          return
 diff --git a/src/kiro_crew/channel_host/bot_messaging_boot.py b/src/kiro_crew/channel_host/bot_messaging_boot.py
-index 10a082eb..b593b71a 100644
+index 10a082e..b593b71 100644
 --- a/src/kiro_crew/channel_host/bot_messaging_boot.py
 +++ b/src/kiro_crew/channel_host/bot_messaging_boot.py
 @@ -37,6 +37,8 @@ async def start_bot_messaging(orch: Any, permitted: Callable[[str], bool]) -> No
@@ -63,7 +63,7 @@ index 10a082eb..b593b71a 100644
  
      task = getattr(orch, "_bot_messaging_task", None)
 diff --git a/src/kiro_crew/config/prompt.md b/src/kiro_crew/config/prompt.md
-index 280ae90f..c75550d5 100644
+index 280ae90..c75550d 100644
 --- a/src/kiro_crew/config/prompt.md
 +++ b/src/kiro_crew/config/prompt.md
 @@ -79,7 +79,6 @@ Several messages arrive from automation rather than a human: `[auto-nudge cycle
@@ -75,7 +75,7 @@ index 280ae90f..c75550d5 100644
  - Do NOT run destructive commands (rm -rf /, DROP TABLE, etc.). This deny list is a floor, not the whole list: the user can add their own rules in Settings → Security, and you must never edit `denied_commands.json` or another trust-root file to make your own command pass.
  - **Your agent config is generated.** Kiro Crew rebuilds `~/.kiro/agents/kirocrew.json` on every gateway start from its shipped defaults and the user's MCP sources (`~/.kiro/settings/mcp.json`, the dashboard's own server list, apps), so it is neither read-only nor where a server is added. To add, change or remove an MCP server, call `request_server`: the user applies it from a card. You cannot write `~/.kiro/settings/mcp.json` or `~/.kiro/crew/mcp.json` yourself. To turn a server on, or for anything else, send the user to **MCP Servers** (`/mcp`) with `find_ui` or a guide, or offer an MCP card through `list_change_kinds` / `propose_change`. Never tell the user to hand-edit `kirocrew.json`, run `jq`/`sed` on it, or restart to pick up such an edit. When a server's tools are missing, check that tab first: a server whose program is not found on this computer is dropped from the spec. Kiro Crew can also withhold an `allowedTools` entry or a server's `autoApprove` (governance, a shared server) and says so only in its security log, so never offer either as the way to stop approval prompts; `search_docs` "auto-approve one MCP tool" has the way that works.
 diff --git a/src/kiro_crew/mcp_core_parts/governance.py b/src/kiro_crew/mcp_core_parts/governance.py
-index 591f5df2..d9b3c720 100644
+index 591f5df..d9b3c72 100644
 --- a/src/kiro_crew/mcp_core_parts/governance.py
 +++ b/src/kiro_crew/mcp_core_parts/governance.py
 @@ -268,6 +268,8 @@ def _vet_channel_governance(
@@ -88,7 +88,7 @@ index 591f5df2..d9b3c720 100644
  
      try:
 diff --git a/src/kiro_crew/mcp_tools/catalog/code_channels.py b/src/kiro_crew/mcp_tools/catalog/code_channels.py
-index 268e016d..dca95adc 100644
+index 268e016..dca95ad 100644
 --- a/src/kiro_crew/mcp_tools/catalog/code_channels.py
 +++ b/src/kiro_crew/mcp_tools/catalog/code_channels.py
 @@ -41,6 +41,8 @@ def _obj(properties: dict[str, Any], required: list[str] | None = None) -> dict[
@@ -101,7 +101,7 @@ index 268e016d..dca95adc 100644
          {
              "name": "code_channel_set_view",
 diff --git a/src/kiro_crew/mcp_tools/catalog/messaging.py b/src/kiro_crew/mcp_tools/catalog/messaging.py
-index 3b822074..01f4c3d7 100644
+index 3b82207..01f4c3d 100644
 --- a/src/kiro_crew/mcp_tools/catalog/messaging.py
 +++ b/src/kiro_crew/mcp_tools/catalog/messaging.py
 @@ -51,7 +51,16 @@ _CHANNEL_SESSIONS: tuple[str, ...] = CHANNEL_OWNER_DM_NAMESPACES
@@ -122,7 +122,7 @@ index 3b822074..01f4c3d7 100644
      return [
          {
 diff --git a/src/kiro_crew/mcp_tools/catalog/permissions.py b/src/kiro_crew/mcp_tools/catalog/permissions.py
-index d37f1f09..bfda8271 100644
+index d37f1f0..bfda827 100644
 --- a/src/kiro_crew/mcp_tools/catalog/permissions.py
 +++ b/src/kiro_crew/mcp_tools/catalog/permissions.py
 @@ -47,6 +47,8 @@ _DESCRIPTION = (
@@ -144,7 +144,7 @@ index d37f1f09..bfda8271 100644
          "kiro_crew.mcp_tools.permissions", "_somebody_is_listed", _somebody_is_listed
      )
 diff --git a/src/kiro_crew/mcp_tools/messaging.py b/src/kiro_crew/mcp_tools/messaging.py
-index 728d6173..39c05ca4 100644
+index 728d617..39c05ca 100644
 --- a/src/kiro_crew/mcp_tools/messaging.py
 +++ b/src/kiro_crew/mcp_tools/messaging.py
 @@ -880,9 +880,5 @@ HANDLERS: dict[str, Callable[[str, dict[str, Any]], str]] = {
@@ -158,7 +158,7 @@ index 728d6173..39c05ca4 100644
      "file_send": file_send,
  }
 diff --git a/src/kiro_crew/mcp_tools/permissions.py b/src/kiro_crew/mcp_tools/permissions.py
-index 591d8961..c62dd3a9 100644
+index 591d896..c62dd3a 100644
 --- a/src/kiro_crew/mcp_tools/permissions.py
 +++ b/src/kiro_crew/mcp_tools/permissions.py
 @@ -41,5 +41,4 @@ def permissions(name: str, args: dict[str, Any]) -> str:
@@ -168,7 +168,7 @@ index 591d8961..c62dd3a9 100644
 -    TOOL_NAME: permissions,
  }
 diff --git a/src/kiro_crew/messaging/identity.py b/src/kiro_crew/messaging/identity.py
-index d44036ed..98ddca88 100644
+index d44036e..98ddca8 100644
 --- a/src/kiro_crew/messaging/identity.py
 +++ b/src/kiro_crew/messaging/identity.py
 @@ -285,6 +285,8 @@ def _channel_inbound_permitted_sync(channel_type: str) -> bool:
@@ -190,7 +190,7 @@ index d44036ed..98ddca88 100644
          decision = governance_permits(
              "channels", channel_type, session_key=HOST_SESSION_KEY, fail_closed=True
 diff --git a/src/kiro_crew/slack/gateway_runtime/channel_lifecycle.py b/src/kiro_crew/slack/gateway_runtime/channel_lifecycle.py
-index 81aa131c..65021761 100644
+index 81aa131..6502176 100644
 --- a/src/kiro_crew/slack/gateway_runtime/channel_lifecycle.py
 +++ b/src/kiro_crew/slack/gateway_runtime/channel_lifecycle.py
 @@ -117,6 +117,8 @@ def _channel_transport_permitted(member: str) -> bool:

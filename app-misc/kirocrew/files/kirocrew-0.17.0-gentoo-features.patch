@@ -14,7 +14,7 @@ The per-feature patches (kirocrew-*-no-*.patch) remove the features themselves.
   5 files changed, 39 insertions(+), 4 deletions(-)
 
 diff --git a/website/src/components/commandPalette/providers/settingsProvider.ts b/website/src/components/commandPalette/providers/settingsProvider.ts
-index 49f4acfa..f9f147af 100644
+index 49f4acf..f9f147a 100644
 --- a/website/src/components/commandPalette/providers/settingsProvider.ts
 +++ b/website/src/components/commandPalette/providers/settingsProvider.ts
 @@ -8,7 +8,7 @@ import type { NavigateFunction } from 'react-router-dom'
@@ -28,7 +28,7 @@ index 49f4acfa..f9f147af 100644
    scoreSettingEntry,
 diff --git a/website/src/gentooFeatures.ts b/website/src/gentooFeatures.ts
 new file mode 100644
-index 00000000..92ec4879
+index 0000000..92ec487
 --- /dev/null
 +++ b/website/src/gentooFeatures.ts
 @@ -0,0 +1,30 @@
@@ -63,7 +63,7 @@ index 00000000..92ec4879
 +/** The settings search's registry, without what this build removed. */
 +export const GENTOO_SETTINGS_REGISTRY: SettingEntry[] = SETTINGS_REGISTRY.filter(e => !gentooHidesSetting(e))
 diff --git a/website/src/pages/SettingsPage.tsx b/website/src/pages/SettingsPage.tsx
-index 8a92c7db..b84f5ecf 100644
+index 8a92c7d..b84f5ec 100644
 --- a/website/src/pages/SettingsPage.tsx
 +++ b/website/src/pages/SettingsPage.tsx
 @@ -91,6 +91,7 @@ import { usePreviewFlag } from '../hooks/usePreviewFlag'
@@ -85,7 +85,7 @@ index 8a92c7db..b84f5ecf 100644
    // Review nudge: dot on the Security entry while a settings file edited outside
    // the dashboard waits for Apply or Discard there.
 diff --git a/website/src/pages/settings/SecurityPanel.tsx b/website/src/pages/settings/SecurityPanel.tsx
-index fee7a131..0efb4189 100644
+index fee7a13..0efb418 100644
 --- a/website/src/pages/settings/SecurityPanel.tsx
 +++ b/website/src/pages/settings/SecurityPanel.tsx
 @@ -43,6 +43,7 @@ import { BrowserSecuritySection } from './SecurityPanelBrowser'
@@ -108,7 +108,7 @@ index fee7a131..0efb4189 100644
      return {
        key: section.key,
 diff --git a/website/src/pages/settings/SettingsSearch.tsx b/website/src/pages/settings/SettingsSearch.tsx
-index b9a03342..6e022777 100644
+index b9a0334..6e02277 100644
 --- a/website/src/pages/settings/SettingsSearch.tsx
 +++ b/website/src/pages/settings/SettingsSearch.tsx
 @@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState, type Cha

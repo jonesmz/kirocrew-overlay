@@ -1,4 +1,9 @@
-"""Import every kiro_crew module; print the ones that fail, one per line, sorted."""
+"""Import every kiro_crew module; print the ones that fail, one per line, sorted.
+
+Run it with a stdin that stays open (``< <(sleep 3600)``): a few modules are
+helpers the gateway starts as children, and at import they start a thread that
+exits the process once stdin closes, so /dev/null ends the run silently.
+"""
 import importlib
 import os
 import sys
@@ -23,3 +28,8 @@ for d, dirs, files in os.walk(os.path.join(root, "kiro_crew")):
 print(f"# imported-ok={len(sys.modules)} fails={len(fails)}", file=sys.stderr)
 for x in sorted(fails):
     print(x)
+# Some modules start daemon threads at import, and interpreter shutdown can then
+# abort before a redirected stdout is flushed: flush and leave at once.
+sys.stdout.flush()
+sys.stderr.flush()
+os._exit(0)

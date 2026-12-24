@@ -32,7 +32,7 @@ base patch, from the list the ebuild fills in.
 
 diff --git a/src/kiro_crew/browser_harness/chromium.py b/src/kiro_crew/browser_harness/chromium.py
 new file mode 100644
-index 00000000..0da227fb
+index 0000000..0da227f
 --- /dev/null
 +++ b/src/kiro_crew/browser_harness/chromium.py
 @@ -0,0 +1,61 @@
@@ -98,7 +98,7 @@ index 00000000..0da227fb
 +    """Always refuses."""
 +    raise ChromiumDownloadError(_REMOVED)
 diff --git a/src/kiro_crew/browser_harness/governance.py b/src/kiro_crew/browser_harness/governance.py
-index 65300596..818016f0 100644
+index 6530059..818016f 100644
 --- a/src/kiro_crew/browser_harness/governance.py
 +++ b/src/kiro_crew/browser_harness/governance.py
 @@ -73,6 +73,8 @@ class BrowsingDenied(RuntimeError):
@@ -112,7 +112,7 @@ index 65300596..818016f0 100644
      try:
 diff --git a/src/kiro_crew/browser_harness/install.py b/src/kiro_crew/browser_harness/install.py
 new file mode 100644
-index 00000000..11ddc74a
+index 0000000..11ddc74
 --- /dev/null
 +++ b/src/kiro_crew/browser_harness/install.py
 @@ -0,0 +1,129 @@
@@ -246,7 +246,7 @@ index 00000000..11ddc74a
 +    env["PIP_CONFIG_FILE"] = os.devnull
 +    return env
 diff --git a/src/kiro_crew/context_assembly/agent_spec.py b/src/kiro_crew/context_assembly/agent_spec.py
-index f2f1f53d..c2e0ebcc 100644
+index f2f1f53..c2e0ebc 100644
 --- a/src/kiro_crew/context_assembly/agent_spec.py
 +++ b/src/kiro_crew/context_assembly/agent_spec.py
 @@ -908,7 +908,7 @@ def _resolve_prompt_templates(
@@ -259,7 +259,7 @@ index f2f1f53d..c2e0ebcc 100644
  
      if _sections.PINNED_MEMORY_TOKEN in prompt:
 diff --git a/src/kiro_crew/context_assembly/sections.py b/src/kiro_crew/context_assembly/sections.py
-index 393a041c..66979de5 100644
+index 393a041..66979de 100644
 --- a/src/kiro_crew/context_assembly/sections.py
 +++ b/src/kiro_crew/context_assembly/sections.py
 @@ -753,14 +753,10 @@ _BROWSER_SPAN = re.compile(
@@ -282,7 +282,7 @@ index 393a041c..66979de5 100644
  
  
 diff --git a/src/kiro_crew/mcp_tools/__init__.py b/src/kiro_crew/mcp_tools/__init__.py
-index 2e68f1cf..cc9ef8c3 100644
+index 2e68f1c..cc9ef8c 100644
 --- a/src/kiro_crew/mcp_tools/__init__.py
 +++ b/src/kiro_crew/mcp_tools/__init__.py
 @@ -42,7 +42,6 @@ DOMAIN_MODULES: tuple[str, ...] = (

@@ -1318,8 +1318,7 @@ S="${WORKDIR}/${MY_PN}-${MY_PV}"
 # kiro-cli-bin) are not listed.
 LICENSE="Apache-2.0 MIT OFL-1.1"
 SLOT="0"
-# A release candidate.
-KEYWORDS="~amd64 ~arm64"
+KEYWORDS="amd64 arm64"
 
 # Optional messaging channels / integrations mirror upstream's
 # [options.extras_require]. Core install stays lean; each flag pulls the

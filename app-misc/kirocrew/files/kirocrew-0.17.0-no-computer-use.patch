@@ -24,7 +24,7 @@ ebuild fills in.
   4 files changed, 89 insertions(+), 13 deletions(-)
 
 diff --git a/src/kiro_crew/computer_use/driver_runtime/install.py b/src/kiro_crew/computer_use/driver_runtime/install.py
-index a38c2b62..6b20ad16 100644
+index a38c2b6..6b20ad1 100644
 --- a/src/kiro_crew/computer_use/driver_runtime/install.py
 +++ b/src/kiro_crew/computer_use/driver_runtime/install.py
 @@ -592,6 +592,10 @@ def install(
@@ -40,7 +40,7 @@ index a38c2b62..6b20ad16 100644
          raise InstallError(STAGE_PREPARING, "an install is already running")
 diff --git a/src/kiro_crew/computer_use/driver_runtime/pin.py b/src/kiro_crew/computer_use/driver_runtime/pin.py
 new file mode 100644
-index 00000000..1fd9c41a
+index 0000000..1fd9c41
 --- /dev/null
 +++ b/src/kiro_crew/computer_use/driver_runtime/pin.py
 @@ -0,0 +1,77 @@
@@ -122,7 +122,7 @@ index 00000000..1fd9c41a
 +    "normalize_arch",
 +]
 diff --git a/src/kiro_crew/computer_use/enable_state.py b/src/kiro_crew/computer_use/enable_state.py
-index 58676ec0..141830fd 100644
+index 58676ec..141830f 100644
 --- a/src/kiro_crew/computer_use/enable_state.py
 +++ b/src/kiro_crew/computer_use/enable_state.py
 @@ -182,8 +182,8 @@ def is_enabled(state: "dict | None" = None, *, audit_tool: str = "") -> bool:
@@ -158,7 +158,7 @@ index 58676ec0..141830fd 100644
  
  def driver_choice(state: "dict | None" = None) -> str:
 diff --git a/src/kiro_crew/context_assembly/sections.py b/src/kiro_crew/context_assembly/sections.py
-index 393a041c..fbcbff5a 100644
+index 393a041..fbcbff5 100644
 --- a/src/kiro_crew/context_assembly/sections.py
 +++ b/src/kiro_crew/context_assembly/sections.py
 @@ -683,11 +683,8 @@ def widget_block(density: str) -> str:
