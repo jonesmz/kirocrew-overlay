@@ -14,6 +14,12 @@ Group=kirocrew
 # user@<uid>.service and sets XDG_RUNTIME_DIR, which the gateway needs for
 # per-agent cgroup scopes (systemd-run --user --scope).
 PAMName=login
+# With no class given, pam_systemd (v256+) downgrades a session for a system
+# user such as kirocrew to "background-light", which does NOT start
+# user@<uid>.service. Name the class explicitly: pam_systemd reads
+# XDG_SESSION_CLASS from the PAM environment, which systemd fills from this
+# unit's Environment=, ahead of its own guess (see pam_systemd(8)).
+Environment=XDG_SESSION_CLASS=background
 WorkingDirectory=/var/lib/kirocrew
 ExecStart=/usr/bin/kirocrew gateway --no-open
 # The gateway exits cleanly on purpose to be relaunched (e.g. after a package
