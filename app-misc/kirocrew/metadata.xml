@@ -32,10 +32,26 @@
 			crypto for inbound Bot Framework JWT validation)</flag>
 		<flag name="whatsapp">Enable the WhatsApp channel via dev-python/neonize
 			(bundles the Go whatsmeow core)</flag>
+		<flag name="browser">Keep the agent's browser: the browser tool, Settings > Browser
+			and the gateway's startup download of its own headless Chromium (a pinned
+			Chrome for Testing build, about 150 MB) plus a pip-built Browser Harness
+			venv. Without it a patch removes the feature</flag>
+		<flag name="channels">Keep messaging channels (Slack, Discord, Telegram, Teams,
+			WhatsApp, Feishu, Webex, WeCom, Weixin, iMessage) and Settings > Messaging
+			Channels. Without it a patch removes them; dashboard chat is unaffected</flag>
+		<flag name="computer-use">Keep Computer Use (the agent drives desktop apps),
+			Settings > Computer Use and, on Linux, the download of the third-party
+			cua-driver binary from GitHub. Without it a patch removes the feature</flag>
+		<flag name="remote">Keep remote access: Remote Crew (SSH/SSM tunnels to other
+			Crews), Remote Control through Kiro's relay (on by default upstream for a
+			personal Kiro sign-in), "Connect your phone" and tailnet access, Shared Crew
+			and connected computers. Without it a patch removes all of them</flag>
 		<flag name="feishu">Enable the Feishu (Lark) channel via
 			dev-python/lark-oapi</flag>
-		<flag name="voice">Enable speech-to-text (local whisper.cpp via
-			pywhispercpp, plus AWS Transcribe via boto3/amazon-transcribe)</flag>
+		<flag name="voice">Keep voice: dictation (speech-to-text through local
+			whisper.cpp via pywhispercpp, plus AWS Transcribe via
+			boto3/amazon-transcribe), read-aloud and Settings > Voice. Without it a
+			patch removes the feature, including the speech model downloads</flag>
 	</use>
 	<upstream>
 		<remote-id type="github">kirodotdev/KiroCrew</remote-id>

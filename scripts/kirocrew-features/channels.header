@@ -1,0 +1,19 @@
+Gentoo: build KiroCrew without messaging channels (USE=-channels).
+
+Removes Slack, Discord, Telegram, Teams, WhatsApp, Feishu, Webex, WeCom, Weixin
+and iMessage as ways to reach the agent, at the `channels` gates every
+transport already shares:
+
+ * Connect: _channel_transport_permitted() is always False, so no transport
+   starts and Slack's socket client is dropped before it connects.
+ * Inbound and outbound: the per-message channel checks always refuse, and so
+   does the send_message tool's transport check. Delivery to the dashboard is
+   unchanged.
+ * The Slack-only tools (delete_message, update_message, read_slack_profile,
+   read_slack_history) and every code_channel_* tool are neither listed nor
+   dispatched, and the shipped prompt loses its Slack thread line.
+
+The kiro_crew.slack package stays: it is also the gateway's core (the slack-sdk
+dependency stays with it). The Settings > Messaging Channels tab is hidden by
+the base patch, from the list the ebuild fills in. The Connections page's Slack
+card is Slack's own MCP server, a tool integration, and is not affected.

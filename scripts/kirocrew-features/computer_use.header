@@ -1,0 +1,18 @@
+Gentoo: build KiroCrew without desktop control (USE=-computer-use).
+
+On Linux, Computer Use drives the desktop through cua-driver, a third-party
+binary the gateway downloads from GitHub releases once the owner turns the
+feature on. This patch removes the feature at its leaves:
+
+ * computer_use/driver_runtime/pin.py is replaced by a stub with no release URL
+   and no archive pins, and the driver installer refuses before it does anything.
+ * enable_state.is_enabled() is always False. The agent spec asks it before it
+   mounts the kirocrew-computer MCP server, the server asks it before it lists a
+   tool and the dispatcher before it runs one, so the server is never spawned
+   and no computer_* tool exists. locked_by_policy() and locked_by_edition() are
+   always True, so the dashboard refuses to turn the feature on.
+ * The system prompt's Computer Use slot is a short "not available" note, and
+   the computer-use skill is deleted.
+
+The Settings > Computer Use tab is hidden by the base patch, from the list the
+ebuild fills in.

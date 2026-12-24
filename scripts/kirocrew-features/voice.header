@@ -1,0 +1,17 @@
+Gentoo: build KiroCrew without voice (USE=-voice).
+
+Upstream turns speech-to-text on by default and downloads a whisper.cpp model
+and an audio decoder the first time the microphone is used. This patch removes
+voice at the checks its callers already share:
+
+ * stt.enabled is always off in the config builder, so the dictation socket
+   refuses and the model prewarm and decoder autofetch never run. The model
+   and decoder downloads themselves refuse outright.
+ * The read-aloud endpoint (/api/voice/synthesize) refuses.
+ * The dashboard treats the browser as unable to record, so the microphone,
+   hold-to-talk bar, push-to-talk shortcut and comment dictation never show,
+   and replies have no "Read aloud" item.
+
+The Settings > Voice tab is hidden by the base patch, from the list the ebuild
+fills in. The existing voice USE flag already gates the optional speech
+dependencies (boto3, amazon-transcribe, pywhispercpp).

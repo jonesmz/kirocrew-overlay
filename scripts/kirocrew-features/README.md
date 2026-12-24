@@ -1,0 +1,50 @@
+# app-misc/kirocrew feature patches
+
+`app-misc/kirocrew` has five USE flags, all off by default, that remove a
+feature upstream always builds in: `browser`, `computer-use`, `remote`,
+`channels` and `voice`. Each one has a patch in `files/`, applied when the flag
+is off, plus one base patch applied on every build. The patches only match one
+upstream release, so they must be regenerated for each version bump.
+
+## Files
+
+- `lib.py`: edit helpers. Every edit must match exactly once, so a recipe
+  fails loudly when upstream moves the code it edits.
+- `base.py`: the always-applied patch. It adds `website/src/gentooFeatures.ts`,
+  whose hidden-tab lists `python_prepare_all` fills in from the USE flags.
+- `browser.py`, `computer_use.py`, `remote.py`, `channels.py`, `voice.py`: one
+  recipe per flag. Each `.header` file is the description at the top of its
+  patch.
+- `gen-patches.sh`: runs every recipe against an unpacked release and writes
+  the patches.
+- `check-combos.sh`: applies all 32 flag combinations the way `eapply` does.
+- `tests/`: behavior checks run against a patched tree (see below).
+
+## Bumping
+
+    tar xzf kirocrew-<ver>.gh.tar.gz -C /tmp
+    KC_WORK=/tmp/kcgen scripts/kirocrew-features/gen-patches.sh \
+        /tmp/KiroCrew-<ver> /tmp/kcpatches kirocrew-<pv>
+    scripts/kirocrew-features/check-combos.sh /tmp/kcgen/repo /tmp/kcpatches kirocrew-<pv>
+    cp /tmp/kcpatches/*.patch app-misc/kirocrew/files/
+
+`gen-patches.sh` also writes `kirocrew-<pv>-no-<flag>.deletes`. These list the
+upstream paths a patch replaces or drops whole, so the patch doesn't have to
+carry them. Copy each list into that flag's `_kirocrew_remove_feature` line in
+the ebuild's `python_prepare_all`.
+
+## Testing a patched tree
+
+Apply the patches to a copy of the source, removing each flag's paths first,
+the same way the ebuild does. Then run, with the runtime dependencies
+importable (a scratch venv is enough):
+
+    HOME=$(mktemp -d) PYTHONPATH=<tree>/src python tests/t_browser.py   # and t_cu, t_remote, t_channels, t_voice
+    HOME=$(mktemp -d) python tests/importall.py <tree>/src              # compare with an unpatched tree
+
+`tests/importers.py <tree>/src <module>` lists which modules import a given
+module and the names they use. That is how each cut point was chosen.
+
+For the dashboard, link a `node_modules` from an `npm ci` of the same release,
+fill both placeholders in `gentooFeatures.ts`, and run `npm run build` in
+`website/`.

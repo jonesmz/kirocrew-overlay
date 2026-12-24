@@ -1,0 +1,28 @@
+Gentoo: build KiroCrew without remote access (USE=-remote).
+
+Upstream turns Remote Control on by default for a personal Kiro sign-in, so the
+gateway dials out to Kiro's relay on port 443 unasked. This patch removes every
+way into or out of this Crew other than its own dashboard, each at the one
+check its callers already share:
+
+ * Remote Control and the generic tunnel: the LTS edition's "tunnel" lock ("no
+   tunnel or relay is started, and the relay viewer stays off") is held in
+   every edition, so the relay host, the relay viewer and the tunnel never
+   start and their config keys report as locked. relay_requested() is always
+   False as well.
+ * Remote Crew: the instances config builder always yields enabled,
+   crew_reads_enabled and pane_relay off, so no SSH or SSM tunnel manager is
+   created and /api/instances answers instances_disabled. The session tools
+   lose their remote-crew `crew` argument, and the remote-crew-microvm skill is
+   deleted.
+ * Tailnet access: tailnet.policy_off() is always True, which refuses
+   `tailscale serve` publishing (dashboard, phone setup and
+   `kirocrew tailnet up`) and the tailnet origin.
+ * Connect your phone: no connection method is listed, which hides the
+   sidebar row, and both credential mints (the QR code and the sign-in link)
+   refuse.
+ * Shared Crew and connected computers, which ride the relay, the tailnet or
+   the Remote Crew forward: both switches always read off.
+
+The Settings > Remote Crew and People tabs and the Security > Tailnet section
+are hidden by the base patch, from the lists the ebuild fills in.

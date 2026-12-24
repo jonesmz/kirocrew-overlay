@@ -1,0 +1,7 @@
+Gentoo: let USE flags leave Settings tabs and sections out of the dashboard.
+
+Adds website/src/gentooFeatures.ts with two lists, filled in by the ebuild's
+src_prepare from USE flags, and makes the Settings tab rail, the Security
+panel's section rail and the settings search skip what is on them. Applied on
+every build; with both lists empty (every flag on) the dashboard is upstream's.
+The per-feature patches (kirocrew-*-no-*.patch) remove the features themselves.

@@ -1316,7 +1316,18 @@ KEYWORDS="amd64 arm64"
 # Optional messaging channels / integrations mirror upstream's
 # [options.extras_require]. Core install stays lean; each flag pulls the
 # distributions that extra documents. See metadata.xml.
-IUSE="bedrock kiro-cli perf teams whatsapp feishu voice"
+#
+# browser, channels, computer-use, remote and voice keep a feature upstream
+# always builds in. Each is off by default; with a flag off, python_prepare_all
+# removes that feature's code (files/${P}-no-<flag>.patch) and the ebuild hides
+# its Settings screens.
+IUSE="bedrock browser channels computer-use kiro-cli perf remote teams whatsapp feishu voice"
+# The channel SDK flags only matter when the channels exist.
+REQUIRED_USE="
+	feishu? ( channels )
+	teams? ( channels )
+	whatsapp? ( channels )
+"
 
 # net-libs/nodejs is pulled in by npm.eclass via NPM_NODE_MIN.
 
@@ -1428,6 +1439,61 @@ src_compile() {
 	distutils-r1_src_compile
 }
 
+# Remove one feature unless its USE flag is set: delete the upstream files its
+# patch replaces or drops whole (the patch carries edits and stub files only),
+# then apply the patch. Usage: _kirocrew_remove_feature <flag> [<path>...]
+_kirocrew_remove_feature() {
+	local flag=${1}
+	shift
+	use "${flag}" && return 0
+	einfo "Removing ${flag} (USE=-${flag})"
+	if [[ ${#} -gt 0 ]]; then
+		rm -r -- "${@}" || die
+	fi
+	eapply "${FILESDIR}/${P}-no-${flag}.patch"
+}
+
+python_prepare_all() {
+	# Lets the hidden-tab lists below take effect; a no-op with every flag on.
+	eapply "${FILESDIR}/${P}-gentoo-features.patch"
+
+	local k=src/kiro_crew
+	_kirocrew_remove_feature browser \
+		"${k}"/browser_harness/chromium.py \
+		"${k}"/browser_harness/install.py \
+		"${k}"/browser_harness/requirements.lock \
+		"${k}"/mcp_tools/browser.py \
+		"${k}"/mcp_tools/catalog/browser.py \
+		"${k}"/builtin_skills/web-browse \
+		"${k}"/builtin_skills/browser-auth
+	_kirocrew_remove_feature computer-use \
+		"${k}"/computer_use/driver_runtime/pin.py \
+		"${k}"/builtin_skills/computer-use
+	_kirocrew_remove_feature remote \
+		"${k}"/builtin_skills/remote-crew-microvm
+	_kirocrew_remove_feature channels
+	_kirocrew_remove_feature voice
+
+	# The dashboard's Settings tabs and sections for the removed features.
+	local tabs=() sections=()
+	use browser || { tabs+=( browser ); sections+=( security/browser ); }
+	use computer-use || tabs+=( computer-use )
+	use remote || { tabs+=( instances people ); sections+=( security/tailnet ); }
+	use channels || tabs+=( channels )
+	use voice || tabs+=( voice )
+	local t tab_list="" section_list=""
+	for t in "${tabs[@]}"; do tab_list+="'${t}', "; done
+	for t in "${sections[@]}"; do section_list+="'${t}', "; done
+	sed -i \
+		-e "s|/\* @GENTOO_HIDDEN_SETTINGS_TABS@ \*/|${tab_list}|" \
+		-e "s|/\* @GENTOO_HIDDEN_SETTINGS_SECTIONS@ \*/|${section_list}|" \
+		website/src/gentooFeatures.ts || die
+	grep -q "@GENTOO_HIDDEN" website/src/gentooFeatures.ts \
+		&& die "hidden Settings lists were not filled in"
+
+	distutils-r1_python_prepare_all
+}
+
 src_install() {
 	distutils-r1_src_install
 
@@ -1446,4 +1512,18 @@ pkg_postinst() {
 	elog "whose home (and ~/.kiro state) is /var/lib/kirocrew:"
 	elog "  systemctl enable --now kirocrew"
 	elog "Optional overrides (e.g. KIROCREW_PORT) go in /etc/kirocrew/kirocrew.env."
+	elog
+	local removed=()
+	use browser || removed+=( "browser (USE=browser)" )
+	use computer-use || removed+=( "Computer Use (USE=computer-use)" )
+	use remote || removed+=( "Remote Crew, Remote Control, phone and tailnet access, Shared Crew (USE=remote)" )
+	use channels || removed+=( "messaging channels (USE=channels)" )
+	use voice || removed+=( "voice dictation and read-aloud (USE=voice)" )
+	if [[ ${#removed[@]} -gt 0 ]]; then
+		elog "This build leaves out:"
+		local r
+		for r in "${removed[@]}"; do elog "  ${r}"; done
+		elog "Files an earlier build downloaded stay on disk and are unused, e.g."
+		elog "~/.kiro/crew/browser-harness (USE=-browser). Remove them by hand."
+	fi
 }

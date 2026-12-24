@@ -1,0 +1,23 @@
+Gentoo: build KiroCrew without the agent browser (USE=-browser).
+
+Upstream cannot be told not to download a pinned Chromium (about 150 MB) and
+pip-install a Browser Harness venv: docs/system-specs/modules/browser.md says of
+the startup auto-install "there is no config key". This patch removes the
+feature at its leaves instead of editing every caller:
+
+ * browser_harness/chromium.py and install.py are replaced by stubs that keep
+   the names other modules import. No download or install code, URLs, archive
+   pins or pip lock (requirements.lock) remain, and the stubs report nothing
+   installed whatever an earlier install left on disk. install._child_env stays
+   real because sdk_extras uses it for its own pip installs.
+ * browse_denied() always answers "denied". Every gateway-side browser entry
+   point asks it, so ops, engine start, Settings, the startup auto-install and
+   repair, the live card, takeover, replay, quick asks and app browser views
+   all refuse, and the dashboard reports browsing as off.
+ * The `browser` MCP tool is deleted: dropped from DOMAIN_MODULES (neither
+   listed nor dispatched), with its handler and catalogue modules.
+ * The system prompt's Browser section is always a short "not available" note,
+   and the web-browse skill is deleted.
+
+The Settings > Browser tab and the Security > Browser section are hidden by the
+base patch, from the list the ebuild fills in.
